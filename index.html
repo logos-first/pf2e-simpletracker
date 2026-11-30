@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Трекер персонажа PF2e</title>
+<meta name="theme-color" content="#9b141d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Лист PF2e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>@font-face{font-family:'Fira Sans';font-style:normal;font-display:swap;font-weight:400;src:url(fira-sans-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Fira Sans';font-style:normal;font-display:swap;font-weight:400;src:url(fira-sans-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Fira Sans';font-style:normal;font-display:swap;font-weight:500;src:url(fira-sans-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Fira Sans';font-style:normal;font-display:swap;font-weight:500;src:url(fira-sans-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Fira Sans';font-style:normal;font-display:swap;font-weight:600;src:url(fira-sans-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Fira Sans';font-style:normal;font-display:swap;font-weight:600;src:url(fira-sans-cyrillic-600-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Fira Sans Condensed';font-style:normal;font-display:swap;font-weight:500;src:url(fira-sans-condensed-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Fira Sans Condensed';font-style:normal;font-display:swap;font-weight:500;src:url(fira-sans-condensed-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Fira Sans Condensed';font-style:normal;font-display:swap;font-weight:600;src:url(fira-sans-condensed-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Fira Sans Condensed';font-style:normal;font-display:swap;font-weight:600;src:url(fira-sans-condensed-cyrillic-600-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Fira Sans Condensed';font-style:normal;font-display:swap;font-weight:700;src:url(fira-sans-condensed-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Fira Sans Condensed';font-style:normal;font-display:swap;font-weight:700;src:url(fira-sans-condensed-cyrillic-700-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}</style>
+<style>
+/* VOICE everyday tool for a player at the table: fast, legible, calm
+   IDEA a Pathfinder character sheet kept like an alchemist's ledger: crimson header bar, boxed stats, HP as a graduated vial
+   PICTURE the live sheet itself: HP vial, AC shield and save boxes open the combat tab
+   COLOUR white paper and warm black ink, Pathfinder crimson leading, alchemical teal for temp HP, vials and bonuses
+   TYPE Fira Sans Condensed for names, numbers and labels + Fira Sans for text (both carry Cyrillic)
+   LAYOUT phone: crimson bar, tab strip, one column of cards; from 900px two columns of cards */
+:root{--bg:#fff;--card:#f7f3f1;--ink:#1b1515;--mute:#6b6261;--line:#e4dbd8;--red:#a3161f;--bar:#9b141d;--redsoft:#fae4e5;--teal:#0a7770;--tealsoft:#dcf1ee;--scrim:rgba(25,10,10,.45);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121011;--card:#1c1819;--ink:#f2ebe9;--mute:#a59a98;--line:#352c2d;--red:#f0646d;--bar:#6e1017;--redsoft:#3a171a;--teal:#4acbc1;--tealsoft:#0f2f2c;--scrim:rgba(0,0,0,.62);color-scheme:dark}}
+:root[data-theme=dark]{--bg:#121011;--card:#1c1819;--ink:#f2ebe9;--mute:#a59a98;--line:#352c2d;--red:#f0646d;--bar:#6e1017;--redsoft:#3a171a;--teal:#4acbc1;--tealsoft:#0f2f2c;--scrim:rgba(0,0,0,.62);color-scheme:dark}
+:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.5 "Fira Sans",system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3,h4,.tab,.lbl,.v,.val,.step b,.hpbig,.chip,.tag,.badge,.hpill,.bigb,.atk b{font-family:"Fira Sans Condensed","Arial Narrow",system-ui,sans-serif}
+.chrome{position:sticky;top:0;z-index:20;background:var(--bg)}
+.top{background:var(--bar);color:#fff;display:flex;align-items:center;gap:8px;padding-top:max(10px,env(safe-area-inset-top));padding-bottom:10px;padding-left:16px;padding-right:16px;padding:max(10px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 10px max(16px,env(safe-area-inset-left))}
+.who{flex:1}
+.who h1{margin:0;font-size:28px;line-height:1.05;font-weight:700;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who p{margin:2px 0 0;font-size:14px;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#8fe3b9;margin-right:5px;vertical-align:1px}
+.dot.busy{background:#ffd37f}.dot.warn{background:#ffa2a8}
+.who p b{font-weight:600}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ib{width:42px;height:42px;flex:none;border:0;border-radius:12px;background:rgba(255,255,255,.13);color:#fff;font-size:21px;line-height:1;display:grid;place-items:center}
+.ib[aria-pressed=true]{background:#fff;color:var(--bar)}
+.ib:disabled{opacity:.35;cursor:default}
+.tabs{display:flex;overflow-x:auto;border-bottom:1px solid var(--line);padding:0 max(6px,env(safe-area-inset-left));scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:1 0 auto;min-height:46px;padding:0 6px;border:0;border-bottom:3px solid transparent;background:none;font-size:17px;font-weight:600;color:var(--mute)}
+.tab[aria-selected=true]{color:var(--red);border-bottom-color:var(--red)}
+@media(max-width:400px){.tab{font-size:16px;padding:0 4px}}
+main{max-width:1120px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-left)) 80px}
+.note{background:var(--redsoft);border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:15px}
+.cards{columns:1}
+@media(min-width:900px){.cards{columns:2;column-gap:16px}}
+.card{display:inline-block;width:100%;break-inside:avoid;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 14px}
+.card h2{margin:0 0 10px;font-size:22px;line-height:1.1;font-weight:700;color:var(--red);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sp{flex:1}
+h3.sub{display:flex;align-items:center;gap:8px;margin:14px 0 4px;font-size:17px;font-weight:700;color:var(--mute)}
+h4{margin:16px 0 6px;font-size:17px;font-weight:700}
+.hint{color:var(--mute);font-size:14px;margin:8px 0 0}
+.mute{color:var(--mute)}
+.line{margin:8px 0 0;font-size:15px}
+.tag{display:inline-flex;align-items:center;min-height:26px;padding:0 9px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-size:15px;font-weight:600;color:var(--mute);white-space:nowrap}
+.tag.t{background:var(--tealsoft);border-color:transparent;color:var(--teal)}
+.tag.r{background:var(--redsoft);border-color:transparent;color:var(--red)}
+.up{color:var(--teal)}.down{color:var(--red)}
+.btn{min-height:44px;padding:0 14px;border-radius:11px;border:1px solid var(--line);background:var(--bg);font-weight:600;white-space:nowrap}
+.btn.sm{min-height:36px;padding:0 11px;font-size:15px}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn.teal{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn.danger{color:var(--red);border-color:color-mix(in srgb,var(--red) 45%,transparent)}
+.btn:disabled{opacity:.4;cursor:default}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btns.end{justify-content:flex-end;margin-top:18px}
+.act+.act{border-top:1px solid var(--line);margin-top:10px;padding-top:10px}
+.acth{display:flex;align-items:center;gap:10px}
+.acth .val{display:grid;justify-items:end}
+.acth .val small{font:500 13px/1.2 "Fira Sans",sans-serif;color:var(--mute)}
+.cost{color:var(--red);letter-spacing:-.1em;margin-right:2px}
+.actd{margin:4px 6px 6px;font-size:15px}
+.imm{margin:6px 6px 0}
+.imm .lbl{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
+.immadd{display:flex;gap:8px;margin-top:8px}
+.immadd .btn{flex:none;min-height:44px}
+.act .kv button.tag{cursor:pointer;min-height:34px}
+.strk+.strk{border-top:1px solid var(--line)}
+.ammo{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 6px 8px;font-size:15px;color:var(--mute)}
+.ammo.down span{color:var(--red)}
+.btn.wrap{white-space:normal;text-align:left;line-height:1.25;padding:8px 14px}
+.info{margin:0 0 14px;padding:12px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.info p{margin:0 0 6px}
+.info .ttl{font:700 19px/1.2 "Fira Sans Condensed",sans-serif;color:var(--red)}
+.info b{font-weight:600}
+.en summary{cursor:pointer;color:var(--teal);font-weight:600;min-height:36px;display:flex;align-items:center}
+.ent p{margin:0 0 6px;font-size:15px}
+.add{display:block;width:100%;min-height:44px;margin-top:10px;border:1.5px dashed var(--line);border-radius:11px;background:none;color:var(--mute);font-weight:600}
+.btn:focus-visible,.row:focus-visible,.tile:focus-visible,.tab:focus-visible,.chip:focus-visible,.ib:focus-visible,.in:focus-visible,.add:focus-visible,.pip:focus-visible,.sw:focus-visible,.step button:focus-visible,.rkb:focus-visible,.nm:focus-visible,.hpill:focus-visible,.x:focus-visible{outline:3px solid color-mix(in srgb,var(--teal) 75%,transparent);outline-offset:2px}
+.in{min-height:44px;width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px}
+.in.n{width:5.4em;text-align:right;font-variant-numeric:tabular-nums}
+textarea.in{min-height:96px;resize:vertical;line-height:1.45}
+.mono{font:13px/1.4 ui-monospace,Menlo,Consolas,monospace}
+.fld{display:grid;gap:4px;margin-bottom:10px}
+.fld>span{font-size:14px;color:var(--mute);font-weight:600}
+.fld .in.n{width:100%}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 10px}
+@media(max-width:420px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;font-size:16px}
+.chk input{width:22px;height:22px;accent-color:var(--teal)}
+.chks{display:flex;flex-wrap:wrap;gap:0 18px}
+.edit{border-top:1px dashed var(--line);margin-top:14px;padding-top:4px}
+.hpbig{display:flex;align-items:baseline;gap:8px;font-weight:700}
+.hpbig b{font-size:56px;line-height:1}
+.hpbig span{font-size:26px;color:var(--mute)}
+.vial{position:relative;height:30px;margin:10px 0 12px;border-radius:16px;background:var(--bg);border:2px solid color-mix(in srgb,var(--ink) 20%,transparent);overflow:hidden}
+.vial::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),color-mix(in srgb,var(--ink) 13%,transparent) calc(10% - 1px) 10%)}
+.vial::after{content:"";position:absolute;left:8px;right:8px;top:5px;height:5px;border-radius:4px;z-index:3;background:rgba(255,255,255,.28);pointer-events:none}
+.vial i{position:absolute;top:0;bottom:0;display:block}
+.vial .liq{left:0;background:linear-gradient(180deg,color-mix(in srgb,var(--red) 72%,#fff),var(--red) 50%,color-mix(in srgb,var(--red) 82%,#000));transition:width .4s ease}
+.vial .tmp{background:linear-gradient(180deg,color-mix(in srgb,var(--teal) 65%,#fff),var(--teal));transition:left .4s ease,width .4s ease}
+@media (prefers-reduced-motion:reduce){.vial i,.sw::after{transition:none}}
+.hpctl{display:flex;gap:8px;flex-wrap:wrap}
+.hpctl .in{flex:0 0 4.6em;width:4.6em}
+.hpctl .btn{flex:1 1 0;padding:0 4px}
+.kvgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:4px 16px;margin-top:12px}
+.kv{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:46px}
+.kv>span:first-child{font-weight:600}
+.pips{display:inline-flex;gap:6px}
+.pip{width:30px;height:30px;border-radius:50%;border:2px solid var(--red);background:transparent;padding:0}
+.pip.on{background:var(--red)}
+.pip.hero{border-color:var(--teal)}.pip.hero.on{background:var(--teal)}
+.step{display:inline-flex;align-items:center;gap:6px}
+.step button{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-size:21px;font-weight:600;line-height:1;padding:0}
+.step b{min-width:2.4em;text-align:center;font-size:23px;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.step b i{font-style:normal;font-size:16px;color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:80px;padding:8px 2px;border:1px solid var(--line);border-radius:12px;background:var(--bg);text-align:center;overflow:hidden}
+.tile>span{position:relative;z-index:1}
+.tile .lbl{max-width:100%;padding:0 3px;font-size:14px;font-weight:600;color:var(--mute);line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile .v{font-size:31px;font-weight:700;line-height:1.05;white-space:nowrap}
+.tile .v small{font-size:15px;margin-left:2px}
+.tile .r{font-size:13px;color:var(--mute);line-height:1.1}
+.tile.up .v{color:var(--teal)}.tile.down .v{color:var(--red)}
+.tile.raised{background:var(--tealsoft);border-color:var(--teal)}
+.tile.ghost{border-style:dashed;background:none}
+.shd{position:absolute;left:50%;top:50%;width:66px;height:76px;transform:translate(-50%,-48%);fill:var(--redsoft);stroke:color-mix(in srgb,var(--red) 40%,transparent);stroke-width:1.2;z-index:0}
+.shrow{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;margin-top:12px;font-size:15px}
+.shrow>span:first-child{flex:1 1 180px}
+.rows{display:grid;gap:2px}
+.row{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:5px 6px;border:0;border-radius:10px;background:none;text-align:left}
+button.row:hover,.nm:hover{background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.row.ed{padding:4px 0}
+.nm{flex:1;display:block;border:0;background:none;text-align:left;padding:4px 6px;border-radius:9px;min-height:44px}
+.row .nm{padding:0}
+.nm b{display:block;font-weight:600;line-height:1.25}
+.nm small{display:block;color:var(--mute);font-size:14px;line-height:1.3}
+.nm small.ty{font-size:13px;font-weight:600;color:var(--red)}
+.nm b.empty{color:var(--mute);font-style:italic;font-weight:500}
+.val{font-size:25px;font-weight:700;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
+.val i{font-style:normal;font-size:15px;margin-left:2px}
+.badge{display:inline-grid;place-items:center;flex:none;width:28px;height:26px;border-radius:7px;border:1px solid var(--line);background:var(--bg);font-size:16px;font-weight:700;color:var(--mute)}
+.badge.r1{color:var(--ink)}.badge.r2{color:var(--teal);border-color:var(--teal)}.badge.r3,.badge.r4{color:#fff;background:var(--red);border-color:var(--red)}
+.rk{display:inline-flex;gap:3px;flex:none}
+.rkb{width:34px;height:36px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font:700 16px/1 "Fira Sans Condensed",sans-serif;color:var(--mute);padding:0}
+.rkb.on{background:var(--red);border-color:var(--red);color:#fff}
+.pr{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px}
+.attrs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+@media(max-width:480px){.attrs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.attr{display:grid;justify-items:center;gap:2px;padding:8px 4px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.attr b{font:700 30px/1 "Fira Sans Condensed",sans-serif}
+.attr .in.n{width:100%;text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:0 13px;border-radius:999px;border:1px solid color-mix(in srgb,var(--red) 40%,transparent);background:var(--redsoft);font-size:17px;font-weight:600}
+.chip b{color:var(--red)}
+.chip.auto{border-style:dashed}
+.clist{margin:10px 0 0;padding-left:18px;font-size:15px}
+.clist li{margin:4px 0}
+.erow,.crow,.irow{display:flex;align-items:center;gap:10px;min-height:52px}
+.erow+.erow,.crow+.crow,.irow+.irow{border-top:1px solid var(--line)}
+.sw{position:relative;flex:none;width:50px;height:30px;border:0;border-radius:999px;background:color-mix(in srgb,var(--ink) 20%,transparent);padding:0}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:left .2s}
+.sw[aria-pressed=true]{background:var(--teal)}
+.sw[aria-pressed=true]::after{left:23px}
+.strike .atk{display:grid;justify-items:end;line-height:1.1}
+.atk b{font-size:28px;font-weight:700;white-space:nowrap}
+.atk small{font-size:13px;color:var(--mute);white-space:nowrap}
+.atk.up b{color:var(--teal)}.atk.down b{color:var(--red)}
+.crow.spent .nm b{color:var(--mute);text-decoration:line-through}
+.lv{display:inline-grid;place-items:center;min-width:24px;height:22px;margin-right:4px;border-radius:6px;background:var(--bg);border:1px solid var(--line);font:700 14px/1 "Fira Sans Condensed",sans-serif;color:var(--mute)}
+.bigb{font-size:30px;font-weight:700;color:var(--ink)}
+.bigb.down{color:var(--red)}
+.meter{position:relative;height:16px;border-radius:9px;background:var(--bg);border:1px solid var(--line);overflow:hidden}
+.meter i{position:absolute;left:0;top:0;bottom:0;background:var(--teal)}
+.meter.over i{background:var(--red)}
+.meter .mk{position:absolute;top:0;bottom:0;width:2px;background:var(--ink);opacity:.55}
+.scale{display:flex;justify-content:space-between;gap:8px;margin-top:4px;font-size:13px;color:var(--mute)}
+.coins{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.coin{display:grid;gap:3px;font-size:14px;font-weight:600;color:var(--mute);text-align:center}
+.coin .in.n{width:100%;text-align:center}
+.q{color:var(--mute);font-weight:500}
+.bk{min-width:2.2em;text-align:right;font:600 17px/1 "Fira Sans Condensed",sans-serif;color:var(--mute);white-space:nowrap}
+.mrow{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) 4.6em 44px;gap:6px;align-items:center;margin-bottom:6px}
+.mrow .in.n{width:100%}
+.dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 14px;margin:0}
+.dl dt{color:var(--mute);font-weight:600}
+.dl dd{margin:0}
+.card h2 .in{flex:1;color:var(--ink);font-weight:600}
+.empty{text-align:center;padding:48px 8px}
+.empty h2{font-size:30px;margin:0 0 6px;color:var(--red)}
+.empty .btns{justify-content:center}
+.bdl{display:grid;gap:2px;margin-bottom:12px}
+.bd{display:flex;justify-content:space-between;gap:12px;padding:7px 2px;border-bottom:1px solid var(--line);font-size:16px}
+.bd b{font:700 19px/1.2 "Fira Sans Condensed",sans-serif;white-space:nowrap}
+.bd.up b{color:var(--teal)}.bd.down b{color:var(--red)}
+.bd.off{color:var(--mute);text-decoration:line-through}
+.bd.tot{border-bottom:0;font-weight:700}
+.bd.tot b{font-size:25px}
+#sheet[hidden],.toast[hidden]{display:none}
+.scrim{position:fixed;inset:0;z-index:40;background:var(--scrim)}
+.panel{position:fixed;left:0;right:0;bottom:0;z-index:41;max-height:88vh;max-height:88svh;overflow:auto;padding:0 16px max(20px,env(safe-area-inset-bottom));background:var(--bg);border-radius:18px 18px 0 0;box-shadow:0 -6px 30px rgba(0,0,0,.25)}
+@media(min-width:700px){.panel{left:50%;right:auto;bottom:auto;top:50%;width:min(580px,92vw);max-height:86vh;transform:translate(-50%,-50%);border-radius:18px}}
+.ph{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;padding:14px 0 10px;margin-bottom:10px;border-bottom:1px solid var(--line);background:var(--bg)}
+.ph h3{flex:1;margin:0;font-size:24px;line-height:1.1;font-weight:700}
+.x{width:44px;height:44px;flex:none;border:0;border-radius:10px;background:none;font-size:21px}
+.toast{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));z-index:60;transform:translateX(-50%);max-width:min(92vw,520px);padding:10px 16px;border-radius:12px;background:var(--ink);color:var(--bg);font-size:15px;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="sheet" hidden></div>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<script>
+{
+const OFFLINE = true;
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
+const num = (v, d = 0) => { const n = parseInt(String(v ?? '').replace('−', '-'), 10); return Number.isFinite(n) ? n : d; };
+const sg = n => (n < 0 ? '−' : '+') + Math.abs(n);
+const uid = () => Math.random().toString(36).slice(2, 10);
+const clone = o => JSON.parse(JSON.stringify(o));
+const idOf = p => 'f-' + String(p).replace(/[^a-zA-Z0-9]+/g, '-');
+
+const ATTR = { str: 'Str', dex: 'Dex', con: 'Con', int: 'Int', wis: 'Wis', cha: 'Cha' };
+const RK = ['Н', 'Т', 'Э', 'М', 'Л'];
+const RN = ['не тренирован', 'тренирован', 'эксперт', 'мастер', 'легенда'];
+const SKILLS = [['acrobatics', 'Acrobatics', 'dex'], ['arcana', 'Arcana', 'int'], ['athletics', 'Athletics', 'str'], ['crafting', 'Crafting', 'int'], ['deception', 'Deception', 'cha'], ['diplomacy', 'Diplomacy', 'cha'], ['intimidation', 'Intimidation', 'cha'], ['medicine', 'Medicine', 'wis'], ['nature', 'Nature', 'wis'], ['occultism', 'Occultism', 'int'], ['performance', 'Performance', 'cha'], ['religion', 'Religion', 'wis'], ['society', 'Society', 'int'], ['stealth', 'Stealth', 'dex'], ['survival', 'Survival', 'wis'], ['thievery', 'Thievery', 'dex']];
+const SK = Object.fromEntries(SKILLS.map(s => [s[0], s]));
+const WPN = [['simple', 'Простое'], ['martial', 'Воинское'], ['advanced', 'Продвинутое'], ['unarmed', 'Безоружные'], ['bombs', 'Алхимические бомбы']];
+const ARM = [['unarmored', 'Без доспеха'], ['light', 'Лёгкие'], ['medium', 'Средние'], ['heavy', 'Тяжёлые']];
+const FT = { anc: 'Происхождение', cls: 'Класс', skill: 'Навык', gen: 'Общий', arch: 'Архетип', bonus: 'Бонус', dev: 'Девиантная способность' };
+const KIND = { bomb: 'бомба', elixir: 'эликсир', mutagen: 'мутаген', poison: 'яд', tool: 'инструмент', other: 'прочее' };
+const MT = { item: 'предмет', status: 'статус', circumstance: 'обстоятельство', untyped: 'без типа' };
+const TG = [['ac', 'AC'], ['save', 'Все спасброски'], ['fort', 'Fortitude'], ['ref', 'Reflex'], ['will', 'Will'], ['perception', 'Perception'], ['classdc', 'Class DC'], ['attack', 'Все атаки'], ['att:dex', 'Атаки от Dex'], ['att:str', 'Атаки от Str'], ['bomb', 'Бомбы'], ['skill', 'Все навыки'], ['lore', 'Все Lore'], ['speed', 'Скорость'], ['dexcap', 'Потолок Dex для AC'], ...SKILLS.map(s => ['s:' + s[0], s[1]])];
+const TGN = Object.fromEntries(TG);
+const BAGN = { pack: 'рюкзак', magic: 'магический контейнер', plain: 'контейнер' };
+const TABS = [['combat', 'Бой'], ['skills', 'Навыки'], ['res', 'Ресурсы'], ['gear', 'Вещи'], ['feats', 'Фиты'], ['fam', 'Фамильяр'], ['notes', 'Заметки']];
+const CONDS = [
+  ['frightened', 'Frightened', 1, '−{N} статус ко всем проверкам и КС. В конце твоего хода значение падает на 1.'],
+  ['sickened', 'Sickened', 1, '−{N} статус ко всем проверкам и КС. Нельзя добровольно есть и пить — эликсиры и мутагены тоже. Действие: попытаться прокашляться — новый спасбросок Fortitude.'],
+  ['clumsy', 'Clumsy', 1, '−{N} статус ко всему от Dex: AC, Reflex, атаки от Dex, Acrobatics, Stealth, Thievery.'],
+  ['enfeebled', 'Enfeebled', 1, '−{N} статус ко всему от Str: атаки и урон от Str, Athletics.'],
+  ['drained', 'Drained', 1, '−{N} статус ко всему от Con (Fortitude). Теряешь уровень × {N} хитов, максимум ниже на столько же. Ночной отдых: −1.'],
+  ['stupefied', 'Stupefied', 1, '−{N} статус ко всему от Int, Wis и Cha: Will, Perception, навыки, заклинания. Сотворение — плоская проверка.'],
+  ['slowed', 'Slowed', 1, 'В начале хода получаешь на {N} действий меньше.'],
+  ['stunned', 'Stunned', 1, 'Не можешь действовать; теряешь всего {N} действий, возможно за несколько ходов.'],
+  ['persistent', 'Persistent damage', 1, '{N} урона в конце хода, затем плоская проверка КС 15, чтобы закончить. Тип урона запиши в заметках.'],
+  ['fatigued', 'Fatigued', 0, '−1 статус к AC и спасброскам; нельзя исследовательские активности в пути. Снимается ночным отдыхом.'],
+  ['off-guard', 'Off-guard', 0, '−2 обстоятельство к AC.'],
+  ['prone', 'Prone', 0, 'Off-guard и −2 обстоятельство к атакам. Двигаться — только ползком; встать — действие.'],
+  ['grabbed', 'Grabbed', 0, 'Off-guard и Immobilized. Действие manipulate — плоская проверка КС 5.'],
+  ['restrained', 'Restrained', 0, 'Off-guard и Immobilized; из атак и manipulate — только Escape и Force Open.'],
+  ['immobilized', 'Immobilized', 0, 'Нельзя использовать действия с признаком move.'],
+  ['blinded', 'Blinded', 0, 'Ничего не видишь: всё — сложная местность, −4 статус к Perception, если зрение — единственное точное чувство.'],
+  ['dazzled', 'Dazzled', 0, 'Всё вокруг для тебя Concealed, если зрение — единственное точное чувство.'],
+  ['deafened', 'Deafened', 0, '−2 статус к Perception на инициативу и к проверкам со звуком; звуковые действия — плоская проверка КС 5.'],
+  ['fascinated', 'Fascinated', 0, '−2 статус к Perception и навыкам; действия concentrate — только про объект очарования.'],
+  ['confused', 'Confused', 0, 'Off-guard; союзников нет, нельзя Delay, Ready и реакции; бьёшь случайные цели.'],
+  ['paralyzed', 'Paralyzed', 0, 'Off-guard; доступны только Recall Knowledge и чисто мысленные действия.'],
+  ['unconscious', 'Unconscious', 0, '−4 статус к AC, Perception и Reflex; Blinded и Off-guard.'],
+  ['quickened', 'Quickened', 0, '+1 действие в начале хода — на то, что разрешает источник.'],
+  ['fleeing', 'Fleeing', 0, 'Все действия тратишь на бегство от источника.'],
+  ['controlled', 'Controlled', 0, 'Твои действия выбирает тот, кто тебя контролирует.'],
+  ['concealed', 'Concealed', 0, 'По тебе — плоская проверка КС 5.'],
+  ['hidden', 'Hidden', 0, 'Твою клетку знают, но по тебе — плоская проверка КС 11.'],
+  ['invisible', 'Invisible', 0, 'Undetected для всех; Seek может сделать тебя Hidden.']
+];
+const CD = Object.fromEntries(CONDS.map(x => [x[0], { k: x[0], n: x[1], val: !!x[2], d: x[3] }]));
+const OFFG = ['off-guard', 'prone', 'grabbed', 'restrained', 'paralyzed', 'unconscious', 'confused'];
+const cdesc = (k, v) => CD[k].d.replace(/\{N\}/g, v ? String(v) : 'N');
+const PRESETS = [
+  { name: 'Quicksilver Mutagen (Moderate)', poly: 1, loss: '2*lvl', note: '10 минут. Потерянные хиты не лечатся, пока мутаген действует.', mods: [['s:acrobatics', 'item', 2], ['s:stealth', 'item', 2], ['s:thievery', 'item', 2], ['ref', 'item', 2], ['att:dex', 'item', 2], ['speed', 'status', 10], ['fort', 'untyped', -2]] },
+  { name: 'Drakeheart Mutagen (Moderate)', poly: 1, note: '10 минут. −1 к проверкам Recall Knowledge. Final Surge: 1 действие, два Шага, мутаген заканчивается.', mods: [['ac', 'item', 5], ['dexcap', 'untyped', 2], ['perception', 'item', 2], ['ref', 'untyped', -1], ['will', 'untyped', -1]] },
+  { name: 'Serene Mutagen (Moderate)', poly: 1, note: '+3 к Will против ментальных эффектов. −1 к урону за кубик оружия и к КС атакующих заклинаний.', mods: [['will', 'item', 2], ['perception', 'item', 2], ['s:medicine', 'item', 2], ['s:nature', 'item', 2], ['s:religion', 'item', 2], ['s:survival', 'item', 2], ['attack', 'untyped', -1]] },
+  { name: 'Silvertongue Mutagen (Moderate)', poly: 1, note: 'Крит-провалы Deception, Diplomacy, Intimidation, Performance становятся провалами. Один тренированный навык — нетренированный. Провалы Recall Knowledge — крит-провалы.', mods: [['s:deception', 'item', 2], ['s:diplomacy', 'item', 2], ['s:intimidation', 'item', 2], ['s:performance', 'item', 2], ['s:arcana', 'item', -2], ['s:crafting', 'item', -2], ['s:occultism', 'item', -2], ['s:society', 'item', -2], ['lore', 'item', -2]] },
+  { name: 'Energy Mutagen (Moderate)', poly: 1, note: 'Сопротивление 10 к выбранной энергии, слабость 5 к трём другим. Попадание оружием ближнего боя: +1d4 этой энергией.', mods: [] },
+  { name: 'Heroism (3 ранг)', note: '10 минут.', mods: [['attack', 'status', 1], ['perception', 'status', 1], ['save', 'status', 1], ['skill', 'status', 1]] },
+  { name: 'Bless', note: 'Аура союзника.', mods: [['attack', 'status', 1]] },
+  { name: 'Courageous Anthem', note: 'Ещё +1 статус к урону и к спасброскам против страха.', mods: [['attack', 'status', 1]] }
+];
+
+/* Alchemical consumables from the PF2e system data: name|kind|levels+tiers (L Lesser, Mo Moderate, G Greater, Ma Major, Mi Minor, T True) */
+const ALCH_RAW = "Absolute Solvent|o|5L,12Mo,18G\nAbysium Powder|p|9\nAchaekek's Kiss|p|20\nAcid Flask|b|1L,3Mo,11G,17Ma\nAddiction Suppressant|e|1L,6Mo,10G,14Ma\nAddlebrain|p|7\nAffliction Suppressant|e|1L,6Mo,10G,14Ma\nAged Arbor Wine|e|12\nAlchemical Fuse|o|1\nAlchemist's Fire|b|1L,3Mo,11G,17Ma\nAlcohol|p|0\nAlkenstar Ice Wine|p|5\nAmbrosia of Undying Hope|e|19\nAnimal Nip|o|4L,8Mo,12Ma\nAnimal Pheromones|o|5L,11Mo,17G\nAnimal Repellent|o|1Mi,4L,8Mo,12G,16Ma\nAntidote|e|1L,6Mo,10G,14Ma\nAntifungal Salve|o|1L,6Mo,10G,14Ma\nAntiplague|e|1L,6Mo,10G,14Ma\nAntipode Oil|p|6\nApplereed Mutagen|m|4L,12Mo,18G\nApricot of Bestial Might|m|16\nArbor Wine|e|9\nArmor Polishing Kit|o|1\nAroma Concealer|o|1\nAromatic Ammunition|o|2\nArsenic|p|1\nArtevil Suspension|o|3\nAstringent Venom|p|12\nAtrophy Bomb|b|1L,3Mo,11G,17Ma\nAuric Noodles|o|3\nAurifying Salts|o|3\nAurochs Jerky|o|9\nAwakened Adamantine Shot|o|18\nAzure Lily Pollen|p|10\nAzure Worm Repellent|o|15\nBaleblood Draft|e|10\nBane Ammunition|p|1L,5Mo,11G\nBelladonna|p|2\nBendy-Arm Mutagen|m|1L,3Mo,11G,17Ma\nBestial Mutagen|m|1L,3Mo,11G,17Ma\nBioluminescence Bomb|b|1\nBitterblood Elixir|e|6\nBlack Adder Venom|p|2\nBlack Lotus Extract|p|19\nBlack Powder (Dose)|o|0\nBlack Powder (Horn)|o|2\nBlack Powder (Keg)|o|6\nBlack Smear Poison|p|2\nBlackfinger Blight|p|12\nBlast-Off Bottle|o|5L,9Mo,15G\nBlasting Stone|b|1L,3Mo,11G,17Ma\nBlaze|p|2\nBlight Bomb|b|1L,3Mo,11G,17Ma\nBlightburn Bomb|b|15,20G\nBlightburn Resin|p|11\nBlindpepper Bomb|o|5\nBlindpepper Tube|o|1\nBlister Ammunition|p|5L,11Mo,16G\nBlisterwort|p|11\nBlood Bomb|b|1L,3Mo,11G,17Ma\nBlood Booster|e|3L,11Mo,18G\nBlood Sap|p|1\nBlood Sight Elixir|e|3L,6Mo,9G,12Ma\nBloodeye Coffee|p|0\nBloodhound Mask|o|2L,6Mo,11G\nBlue Dragonfly Poison|p|3\nBody Recovery Kit|o|9\nBogeyman Breath|p|11\nBomber's Eye Elixir|e|4L,14G\nBookthief Brew|o|1\nBortled Favorite|o|2L,5Mo\nBottled Catharsis|e|2Mi,4L,8Mo,12G,18Ma\nBottled Lightning|b|1L,3Mo,11G,17Ma\nBottled Night|o|3\nBottled Roc|o|9\nBottled Sunlight|b|2L,4Mo,12G,18Ma\nBoulder Seed|b|12,18G\nBoulderhead Bock|e|2\nBravo's Brew|e|2L,10Mo,15G\nBreath of the Mantis God|p|10\nBreathtaking Vapor|p|17\nBrewer's Regret|o|9,14G\nBrightshade|p|4\nBrimstone Fumes|p|16\nCamouflage Dye|o|3L,7G\nCapsaicin Tonic|e|4\nCareless Delight|p|9\nCat's Eye Elixir|e|2\nCave Worm Venom|p|12\nCerulean Scourge|p|16\nCheetah's Elixir|e|1L,5Mo,9G\nCholeric Contagion|p|18\nChromatic Jellyfish Oil|e|9L,14Mo,19G\nCinnamon Nostalgia Bun|o|3\nCinnamon Seers|o|4\nClown Monarch|p|5\nClubhead Poison|p|12\nCognitive Mutagen|m|1L,3Mo,11G,17Ma\nCold Comfort|o|7L,15G\nCold Iron Blanch|o|3L,9Mo,16G\nColorful Coating (Blue)|o|3\nColorful Coating (Green)|o|3\nColorful Coating (Indigo)|o|3\nColorful Coating (Orange)|o|3\nColorful Coating (Red)|o|3\nColorful Coating (Violet)|o|4\nColorful Coating (Yellow)|o|3\nComprehension Elixir|e|2L,7G\nCondensed Mana|o|7\nContagion Metabolizer|e|5L,11Mo,19G\nCooling Elixir|e|4L,12Mo,16G\nCooperative Waffles|o|2,5G\nCrackling Bubble Gum|o|5L,9Mo,13G,15Ma\nCreeping Death|p|6\nCrimson Worm Repellent|o|18\nCrystal Shards|b|4Mo,12G,18Ma\nCurare|p|8\nCurled Cure Gel|o|7\nCytillesh|p|5\nCytillesh Oil|p|3\nDancing Lamentation|p|11\nDark Pepper Powder|o|2\nDarkvision Elixir|e|2L,4Mo,8G\nDeadweight Mutagen|m|1L,3Mo,11G,17Ma\nDeathcap Powder|p|13\nDeathstalk Mushroom|p|16\nDefoliation Bomb|b|2L,4Mo,12G,18Ma\nDelve Scale|o|10\nDemon Dust|p|6\nDesiccant Powder|o|5\nDiluted Hype|p|5\nDiplomat's Charcuterie|o|3\nDr. Ushernacht's Astonishing Ink|o|3Mi,10Mo,17Ma\nDragon Bile|p|15\nDragon Pearl|o|10\nDragon's Blood Pudding|o|2,5Mo,13G,19Ma\nDrakeheart Mutagen|m|1L,3Mo,11G,17Ma\nDread Ampoule|b|1L,3Mo,11G,17Ma\nDreamtime Tea|p|4\nDrowsy Sun Eye Drops|o|3\nDurian Bomb|b|1L,3Mo,11G,17Ma\nDwarven Daisy|b|1L,3Mo\nEagle Eye Elixir|e|1L,5Mo,10G,16Ma\nEctoplasmic Tracer|o|3\nEgg Cream Fizz|e|5\nEldritch Flare|p|15\nElemental Ammunition (Greater, Acid)|o|11\nElemental Ammunition (Greater, Cold)|o|11\nElemental Ammunition (Greater, Electricity)|o|11\nElemental Ammunition (Greater, Fire)|o|11\nElemental Ammunition (Greater, Poison)|p|11\nElemental Ammunition (Lesser, Acid)|o|1\nElemental Ammunition (Lesser, Cold)|o|1\nElemental Ammunition (Lesser, Electricity)|o|1\nElemental Ammunition (Lesser, Fire)|o|1\nElemental Ammunition (Lesser, Poison)|p|1\nElemental Ammunition (Moderate, Acid)|o|5\nElemental Ammunition (Moderate, Cold)|o|5\nElemental Ammunition (Moderate, Electricity)|o|5\nElemental Ammunition (Moderate, Fire)|o|5\nElemental Ammunition (Moderate, Poison)|p|5\nElixir of Gender Transformation|e|1L,3Mo,6G\nElixir of Life|e|1Mi,5L,9Mo,13G,15Ma,19T\nElixir of Rejuvenation|e|20\nElixir of the Peaks|e|4L,7Mo,11G,15Ma\nElsie's Excellent Bottled Vim|e|1\nElven Absinthe|p|5\nEmetic Paste|o|2L,9Mo,14G\nEnergizing Pill|o|10\nEnergy Mutagen|m|1L,3Mo,11G,17Ma\nEnergy Ointment|o|3L,11Mo,17G\nEnervating Powder|p|9\nEroding Bullet|o|5\nEssence of Mandragora|p|4\nEuphorium|o|7\nEverlasting Adhesive|o|7\nExecution Powder|p|14\nExpanded Breath|o|1\nExsanguinating Ammunition|o|4,8G,12Ma\nExuviae Powder|o|14\nFalse Death|p|5\nFalse Hope|p|17\nFearflower Nectar|p|4\nFeyfoul|o|1L,8Mo,14G\nFire and Iceberg|o|7,12G,17Ma\nFirefoot Popcorn|o|8\nFlayleaf|p|0\nForensic Dye|o|1\nForgetful Drops|p|3\nForgetful Ink|p|6\nFraudslayer Oil|p|14\nFreeze Ammunition|o|5\nFrenzy Oil|p|16\nFrogskin Tincture|e|6\nFrost Vial|b|1L,3Mo,11G,17Ma\nFungal Walk Musk|o|5\nFury Cocktail|m|4L,12Mo,18G\nGalvanic Chew|o|8\nGearbinder Oil|o|6L,12Mo,18G\nGhost Ampoule|o|4\nGhost Charge|b|1L,3Mo,11G,17Ma\nGhost Ink|o|1\nGiant Centipede Venom|p|1\nGiant Scorpion Venom|p|6\nGiant Wasp Venom|p|7\nGinger Chew|o|5\nGlow Rod|o|1\nGlue Bomb|b|1L,3Mo,11G,17Ma\nGlue Bullet|o|4\nGnawbone Toxin|p|11\nGoo Grenade|b|1L,3Mo,11G,17Ma\nGorgon's Breath|p|13\nGraveroot|p|3\nGreengut|p|17\nGrindlegrub Steak|o|4\nGrit|p|1\nGrolna|p|1\nHagbane Biscuit|o|3\nHealing Vapor|o|4L,8Mo,12G,17Ma\nHemlock|p|17\nHero Killer|p|9\nHippogriff in a Jar|o|5\nHive Mother Bottle|o|8\nHoneyscent|p|10\nHydra Mutagen|m|13\nHype|o|8\nIchthyosis Mutagen|m|5\nImplosion Dust|o|6L,12Mo,18G\nImpossible Cake|o|3,9G,17Ma\nInfiltrator's Elixir|e|2\nInflammation Flask|b|2L,4Mo,12G,18Ma\nInsight Coffee|e|6L,12Mo,19G\nInvigorating Soap|o|5\nIron Wine|e|1\nIsolation Draught|p|7\nJourneybread|o|1\nJourneybread (Power)|o|4\nJuggernaut Mutagen|m|1L,3Mo,11G,17Ma\nJunk Bomb|b|1L,3Mo,11G,17Ma\nKing's Sleep|p|18\nKnockout Dram|p|7\nKraken Bottle|o|18\nLady's Blessing Oil|o|1\nLastwall Soup|e|1,18G\nLastwall Soup (Improved)|e|10\nLeadenleg|p|4\nLeaper's Elixir|e|1L,7G\nLethargy Poison|p|2\nLife Shot|o|2Mi,6L,10Mo,14G,16Ma,20T\nLodestone Bomb|b|12,18G\nLooter's Lethargy|p|2\nLover's Ink|o|2\nMage Bane|p|12\nMalleable Mixture|e|8L,14G\nMana-Rattler Liniment|e|9\nMartial Mayhem Mutagen|m|1L,3Mo,11G,17Ma\nMatchstick|o|1\nMatsuki's Medicinal Wine|p|3\nMegaphone Mutagen|m|1L,3Mo,11G,17Ma\nMender's Soup|o|2\nMetabolism Booster|m|4L,8Mo,12G,16Ma\nMetalmist Sphere|o|3L,8Mo,13G\nMidnight Milk (Experimental)|p|5\nMidnight Milk (Pure)|p|20\nMidnight Milk (Refined)|p|12\nMindfog Mist|p|15\nMindmurk Oil|p|4\nMissive Mint|o|1\nMistform Elixir|e|4L,6Mo,10G\nMnemonic Acid|e|8\nMoon Radish Soup|o|2\nMoonlit Ink|o|2\nMud Bomb|b|1L,3Mo,11G,17Ma\nMukradi Jar|o|15\nMustard Powder|p|5\nMutator Onyx|o|3\nMythotoxin|p|8\nNail Bomb|b|2L,4Mo,12G,18Ma\nNecrotic Bomb|b|1L,3Mo,11G,17Ma\nNethershade|p|10\nNettleweed Residue|p|8\nNight Sky Elixir|e|3L,9Mo,15G\nNightmare Salt|p|20\nNightmare Vapor|p|16\nNumbing Tonic|e|1Mi,5L,9Mo,13G,16Ma,19T\nOblivion Essence|p|19\nOctopus Bottle|o|8\nOlfactory Obfuscator|e|3L,10G\nOmmatophoric Mutagen|m|7\nOoze Ammunition|o|2L,6Mo,12G,18Ma\nOozepick|o|4,10G\nOrigin Unguent|o|2\nOverloaded Brain Grenade|o|10\nOwl Screech Egg|o|7\nOxygen Ooze|o|4\nPale Fade|p|19\nPallesthetic Mutagen|m|9\nPepper Poultice|o|7\nPernicious Spore Bomb|b|1L,3Mo,11G,17Ma\nPeshpine Grenade|b|1L,3Mo,11G,17Ma\nPhantom Roll|o|4\nPheromone Flare|o|5L,11Mo,17G\nPhilosopher's Stone|o|20\nPlasma Hype|o|12\nPoet's Fritter|o|7L,11Mo,15G\nPoison Fizz|o|8L,12Mo,15G\nPopdust|o|1\nPreserved Moonflower|o|7\nPressure Bomb|b|1L,3Mo,11G,17Ma\nPrey Mutagen|m|1L,3Mo,11G,17Ma\nPsychic Colors Elixir|e|8\nPucker Pickle|p|5\nPummel-Growth Toxin|p|13\nPuppetmaster Extract|p|8\nPurple Pepper Powder|o|8\nPurple Worm Repellent|o|13\nPyronite|o|11\nQat|p|0\nQuickmelt Slick|o|2L,4Mo,12G\nQuickpatch Glue|o|3\nQuicksilver Mutagen|m|1L,3Mo,11G,17Ma\nRainbow Vinegar|e|4Mo,12G\nReaper's Shadow|p|13\nRed-Rib Gill Mask|o|2L,7Mo,14G\nRedpitch Bomb|b|1L,3Mo,11G,17Ma\nRefined Pesh|p|1\nRevealing Mist|o|3L,7G\nRounds (Arquebus)|o|0\nRounds (Axe Musket)|o|0\nRounds (Black Powder Knuckle Dusters)|o|0\nRounds (Blunderbuss)|o|0\nRounds (Cane Pistol)|o|0\nRounds (Clan Pistol)|o|0\nRounds (Coat Pistol)|o|0\nRounds (Dagger Pistol)|o|0\nRounds (Dawnsilver Tree)|o|0\nRounds (Double-Barreled Musket)|o|0\nRounds (Double-Barreled Pistol)|o|0\nRounds (Dragon Mouth Pistol)|o|0\nRounds (Dueling Pistol)|o|0\nRounds (Dwarven Scattergun)|o|0\nRounds (Explosive Dogslicer)|o|0\nRounds (Fire Lance)|o|0\nRounds (Flingflenser)|o|0\nRounds (Flintlock Musket)|o|0\nRounds (Flintlock Pistol)|o|0\nRounds (Gnome Amalgam Musket)|o|0\nRounds (Gun Sword)|o|0\nRounds (Hammer Gun)|o|0\nRounds (Hand Cannon)|o|0\nRounds (Harmona Gun)|o|0\nRounds (Jezail)|o|0\nRounds (Mace Multipistol)|o|0\nRounds (Pepperbox)|o|0\nRounds (Piercing Wind)|o|0\nRounds (Rapier Pistol)|o|0\nRounds (Shield Pistol)|o|0\nRounds (Shobhad Longrifle)|o|0\nRounds (Slide Pistol)|o|0\nRounds (Three-peaked Tree)|o|0\nRust Scrub|o|1\nRusting Ammunition|o|13Mo,18G\nSaboteur's Friend|p|4\nSanguine Mutagen|m|1L,3Mo,11G,17Ma\nSargassum Phial|p|6\nScarlet Mist|p|8\nScholar's Drop|o|6\nScour|p|8\nSea Touch Elixir|e|5L,12Mo,15G\nSearing Suture|o|1L,9G\nSelf-Immolating Note|o|1\nSense-Dulling Hood|o|6L,12G\nSerene Mutagen|m|1L,3Mo,11G,17Ma\nSerene Smelling Salts|o|1\nShatterstone|b|12,18G\nShiver|p|3\nSightless Tincture|p|9\nSilver Crescent|o|6L,11Mo,16G\nSilver Orb|b|5L,18G\nSilver Orb (Powder)|b|12\nSilver Salve|o|2\nSilverscrap Bomb|b|3L,11Mo,17G\nSilversoul Bomb|b|3,11G,17Ma\nSilvertongue Mutagen|m|1L,3Mo,11G,17Ma\nSixfingers Elixir|e|5L,11Mo,17G\nSkeptic's Elixir|e|1L,6Mo,11G\nSkinstitch Salve|o|7\nSkunk Bomb|b|1L,3Mo,11G,17Ma\nSloughing Toxin|p|7\nSlumber Wine|p|12\nSmoke Ball|o|1L,7G\nSmother Shroud|p|7\nSnake Oil|o|1\nSneezing Powder|o|2\nSoothing Powder|o|5L,11G\nSoothing Toddy|e|6\nSoothing Tonic|e|2L,5Mo,10G,17Ma\nSpark Wafer|o|1\nSparking Pepper String|o|3\nSparkler|o|1\nSpear Frog Poison|p|1\nSpellsap Grenade|b|12,18G\nSpiced Demonade|e|2\nSpider Mold|p|4\nSpider Root|p|9\nSpider Satchel|b|2L,4Mo,12G,18Ma\nSpider Venom|p|5\nSpiderfoot Brew|e|3L,9Mo,17G\nSportlebore Capsule|p|7\nSprite Apple (Chartreuse)|o|5\nSprite Apple (Golden)|o|3\nSprite Apple (Pink)|o|4\nSprite Apple (Teal)|o|6\nStar Grenade|b|1L,3Mo,11G,17Ma\nSteelscour|b|1L,3Mo,11G,17Ma\nSticky Algae Bomb|b|1L,3Mo,11G,17Ma\nStone Body Mutagen|m|5L,12Mo,15G\nStone Fist Elixir|e|4\nStupor Poison|p|7\nSuccubus Kiss|p|7\nSulfur Bomb|b|1L,3Mo,11G,17Ma\nSun Orchid Elixir|e|20\nSun Orchid Poultice|o|18\nSurging Serum|e|2Mi,4L,8Mo,12G,18Ma\nSwamp Lily Quilt|o|3\nTallow Bomb|b|1L,3Mo,11G,17Ma\nTangle Root Toxin|p|7\nTarantula Ampoule|o|6\nTaster's Folly|p|4\nTatzlwyrm's Gasp|p|2\nTears of Death|p|20\nTenderizer Grenade|b|1L,3Mo,11G,17Ma\nTerror Spores|p|9\nThe Dancers' Song|p|7\nTheatrical Mutagen|m|1L,3Mo,11G,17Ma\nTimeless Salts|o|4\nToad Tears|p|2\nToadskin Salve|p|3,7G,11Ma\nToothwort Extract|o|3\nToxic Effluence|p|10\nTracker's Stew|o|3\nTrueshape Bomb|b|12,18G\nTwigjack Sack|b|1L,3Mo,11G,17Ma\nTyrant Ampoule|o|10\nUndead Detection Dye|o|4\nUnending Itch|p|14\nVaccine|e|1Mi,3L,6Mo,12G,18Ma\nVat-Grown Brain|o|10\nVerdant Poultice|o|5\nVermin Repellent Agent|o|3L,8Mo,12G,16Ma\nVersatile Vial|b|1\nVexing Vapor|b|1L,3Mo,11G,17Ma\nViolet Venom|p|3\nViperous Elixir|e|5L,8Mo,11G\nVyre's Bliss|p|20\nWar Blood Mutagen|m|1L,3Mo,11G,17Ma\nWarding Element Draught|e|7\nWarding Paste|o|6\nWarpwobble Poison|p|8\nWasul Reed Mask|o|2\nWater Bomb|b|1L,3Mo,11G,17Ma\nWeeping Midnight|p|16\nWhirlwind Vial|o|11\nWinterstep Elixir|e|2Mi,6L,10Mo,14G\nWitch's Finger|o|3\nWitchwarg Elixir|e|4L,12Mo,16G\nWolfsbane|p|10\nWorm Vial|o|13\nWyvern Poison|p|8\nYarrow-Root Bandage|o|4\nYellow Musk Poison|p|2\nZerk|p|4";
+const TIERN = { Mi: 'Minor', L: 'Lesser', Mo: 'Moderate', G: 'Greater', Ma: 'Major', T: 'True', '': '' };
+const KMAP = { b: 'bomb', m: 'mutagen', e: 'elixir', p: 'poison', o: 'other' };
+const ALCH = new Map();
+for (const line of ALCH_RAW.split('\n')) {
+  const [n, k, vs] = line.split('|');
+  if (!n || !vs) continue;
+  ALCH.set(n.toLowerCase(), { n, k: KMAP[k] || 'other', v: vs.split(',').map(x => { const m = /^(\d+)(\D*)$/.exec(x); return m ? { l: +m[1], t: TIERN[m[2]] ?? m[2] } : null; }).filter(Boolean) });
+}
+const baseName = s => String(s ?? '').replace(/\s*\((Minor|Lesser|Moderate|Greater|Major|True)\)\s*$/i, '').trim();
+function fVers(f) {
+  const a = ALCH.get(baseName(f.name).toLowerCase());
+  if (a && a.v.length) return a.v;
+  const own = String(f.tiers || '').split(',').map(x => /^\s*(\d+)\s*(.*?)\s*$/.exec(x)).filter(Boolean).map(m => ({ l: +m[1], t: m[2] })).sort((x, y) => x.l - y.l);
+  return own.length ? own : [{ l: num(f.lvl), t: '' }];
+}
+function fCur(c, f) {
+  const vs = fVers(f), L = lvl(c), pinned = !!(f.ver && f.ver !== 'auto' && vs.some(x => x.t === f.ver));
+  let v = pinned ? vs.find(x => x.t === f.ver) : null;
+  if (!v) { const ok = vs.filter(x => x.l <= L); v = ok.length ? ok[ok.length - 1] : vs[0]; }
+  return { v, pinned, locked: v.l > L, next: pinned ? null : vs.find(x => x.l > L) || null, name: v.t ? `${baseName(f.name)} (${v.t})` : baseName(f.name) };
+}
+function pForm(c, p) {
+  if (p.fid) return c.formulas.find(x => x.id === p.fid) || null;
+  if (p.fid == null && p.name) { const b = baseName(p.name).toLowerCase(); return c.formulas.find(x => baseName(x.name).toLowerCase() === b) || null; }
+  return null;
+}
+const pName = (c, p) => { const f = pForm(c, p); return f ? fCur(c, f).name : p.name || 'Предмет'; };
+/* Russian summaries for the user's formulas; full English text for every alchemical item lives in alch-en.json */
+const RU = {"alchemist's fire":{"a":"1 действие: Strike, метательное, дистанция 20 фт","t":"бомба, огонь, сплеш","x":"","v":{"Lesser":["1d8 огонь +1 продолж., сплеш 1","1d8 урона огнём, 1 продолжительный урон огнём, сплеш 1 огнём."],"Moderate":["2d8 огонь +2 продолж., сплеш 2, +1 к атаке","2d8 урона огнём, 2 продолжительный урон огнём, сплеш 2 огнём. +1 предмет к атаке."],"Greater":["3d8 огонь +3 продолж., сплеш 3, +2 к атаке","3d8 урона огнём, 3 продолжительный урон огнём, сплеш 3 огнём. +2 предмет к атаке."],"Major":["4d8 огонь +4 продолж., сплеш 4, +3 к атаке","4d8 урона огнём, 4 продолжительный урон огнём, сплеш 4 огнём. +3 предмет к атаке."]}},"blood bomb":{"a":"1 действие: Strike, метательное, дистанция 20 фт","t":"бомба, сплеш","x":"","v":{"Lesser":["1 рубящий +1d6 кровотечение, сплеш 1","1 рубящий урон и 1d6 продолжительного урона кровотечением, сплеш 1 рубящий."],"Moderate":["1 рубящий +2d6 кровотечение, сплеш 2, +1 к атаке","1 рубящий урон и 2d6 продолжительного урона кровотечением, сплеш 2 рубящий. +1 предмет к атаке."],"Greater":["1 рубящий +3d6 кровотечение, сплеш 3, +2 к атаке","1 рубящий урон и 3d6 продолжительного урона кровотечением, сплеш 3 рубящий. +2 предмет к атаке."],"Major":["1 рубящий +6d6 кровотечение, сплеш 4, +3 к атаке","1 рубящий урон и 6d6 продолжительного урона кровотечением, сплеш 4 рубящий. +3 предмет к атаке."]}},"bottled lightning":{"a":"1 действие: Strike, метательное, дистанция 20 фт","t":"бомба, электричество, сплеш","x":"При попадании цель Off-guard до начала твоего следующего хода.","v":{"Lesser":["1d6 электричество, сплеш 1, off-guard","1d6 урона электричеством, сплеш 1 электричеством."],"Moderate":["2d6 электричество, сплеш 2, off-guard, +1 к атаке","2d6 урона электричеством, сплеш 2 электричеством. +1 предмет к атаке."],"Greater":["3d6 электричество, сплеш 3, off-guard, +2 к атаке","3d6 урона электричеством, сплеш 3 электричеством. +2 предмет к атаке."],"Major":["4d6 электричество, сплеш 4, off-guard, +3 к атаке","4d6 урона электричеством, сплеш 4 электричеством. +3 предмет к атаке."]}},"quicksilver mutagen":{"a":"1 действие (manipulate): выпить","t":"эликсир, мутаген, полиморф","x":"Штраф: сразу урон 2 × уровень, эти хиты не восстанавливаются, пока мутаген действует; −2 к Fortitude.","v":{"Lesser":["+1 Dex-атаки, Reflex, ловкие навыки, +5 фт; 1 мин","+1 предмет к Acrobatics, Stealth, Thievery, Reflex и атакам от Dex; +5 фт статус к скорости. Длительность 1 минута."],"Moderate":["+2 Dex-атаки, Reflex, ловкие навыки, +10 фт; 10 мин","+2 предмет к Acrobatics, Stealth, Thievery, Reflex и атакам от Dex; +10 фт статус к скорости. Длительность 10 минут."],"Greater":["+3 Dex-атаки, Reflex, ловкие навыки, +15 фт; 1 час","+3 предмет к Acrobatics, Stealth, Thievery, Reflex и атакам от Dex; +15 фт статус к скорости. Длительность 1 час."],"Major":["+4 Dex-атаки, Reflex, ловкие навыки, +20 фт; 1 час","+4 предмет к Acrobatics, Stealth, Thievery, Reflex и атакам от Dex; +20 фт статус к скорости. Длительность 1 час."]}},"energy mutagen":{"a":"1 действие (manipulate): выпить","t":"эликсир, мутаген, полиморф","x":"При создании настраивается на кислоту, холод, электричество или огонь. Штраф: слабость 5 к трём другим энергиям.","v":{"Lesser":["сопр. 5 к энергии, +1 урона в ближнем; 1 мин","Сопротивление 5 к выбранной энергии; попадание оружием ближнего боя — +1 урона этой энергией. Длительность 1 минута."],"Moderate":["сопр. 10 к энергии, +1d4 в ближнем; 10 мин","Сопротивление 10 к выбранной энергии; попадание оружием ближнего боя — +1d4 урона этой энергией. Длительность 10 минут."],"Greater":["сопр. 15, +1d6 в ближнем, выброс конусом; 1 час","Сопротивление 15 к выбранной энергии; попадание оружием ближнего боя — +1d6 урона этой энергией. Можно закончить мутаген за 2 действия: конус 30 фт, 2d6 за каждые полные 10 минут оставшегося действия (максимум 8d6), базовый Reflex КС 25. Длительность 1 час."],"Major":["сопр. 20, +2d6 в ближнем, выброс конусом; 1 час","Сопротивление 20 к выбранной энергии; попадание оружием ближнего боя — +2d6 урона этой энергией. Можно закончить мутаген за 2 действия: конус 30 фт, 3d6 за каждые полные 10 минут оставшегося действия (максимум 12d6), базовый Reflex КС 32. Длительность 1 час."]}},"silvertongue mutagen":{"a":"1 действие (manipulate): выпить","t":"эликсир, мутаген, полиморф","x":"Крит-провалы этих навыков становятся провалами. Штраф: −2 предмет к Arcana, Crafting, Lore, Occultism и Society; один тренированный навык на время становится нетренированным; все провалы Recall Knowledge — крит-провалы.","v":{"Lesser":["+1 к соц. навыкам, −2 к знаниям; 1 мин","+1 предмет к Deception, Diplomacy, Intimidation и Performance. Длительность 1 минута."],"Moderate":["+2 к соц. навыкам, −2 к знаниям; 10 мин","+2 предмет к Deception, Diplomacy, Intimidation и Performance. Длительность 10 минут."],"Greater":["+3 к соц. навыкам, −2 к знаниям; 1 час","+3 предмет к Deception, Diplomacy, Intimidation и Performance. Длительность 1 час."],"Major":["+4 к соц. навыкам, −2 к знаниям; 1 час","+4 предмет к Deception, Diplomacy, Intimidation и Performance. Длительность 1 час."]}},"elixir of life":{"a":"1 действие (manipulate): выпить","t":"эликсир, лечение","x":"Бонус к спасброскам против болезней и ядов держится 10 минут.","v":{"Minor":["1d6 хитов, +1 против болезней и ядов","Восстанавливает 1d6 хитов; +1 предмет к спасброскам против болезней и ядов."],"Lesser":["3d6+6 хитов, +1 против болезней и ядов","Восстанавливает 3d6+6 хитов; +1 предмет к спасброскам против болезней и ядов."],"Moderate":["5d6+12 хитов, +2 против болезней и ядов","Восстанавливает 5d6+12 хитов; +2 предмет к спасброскам против болезней и ядов."],"Greater":["7d6+18 хитов, +2 против болезней и ядов","Восстанавливает 7d6+18 хитов; +2 предмет к спасброскам против болезней и ядов."],"Major":["8d6+21 хитов, +3 против болезней и ядов","Восстанавливает 8d6+21 хитов; +3 предмет к спасброскам против болезней и ядов."],"True":["10d6+27 хитов, +4 против болезней и ядов","Восстанавливает 10d6+27 хитов; +4 предмет к спасброскам против болезней и ядов."]}},"soothing tonic":{"a":"1 действие (manipulate): выпить","t":"эликсир, лечение","x":"","v":{"Lesser":["быстрое лечение 1 на 1 мин","Быстрое лечение 1 на 1 минуту."],"Moderate":["быстрое лечение 3 на 1 мин","Быстрое лечение 3 на 1 минуту."],"Greater":["быстрое лечение 5 на 1 мин","Быстрое лечение 5 на 1 минуту."],"Major":["быстрое лечение 10 на 1 мин","Быстрое лечение 10 на 1 минуту."]}},"comprehension elixir":{"a":"1 действие (manipulate): выпить","t":"эликсир, ментальный","x":"Шифры и очень необычные тексты не открывает — для них по-прежнему Decipher Writing.","v":{"Lesser":["понимаешь любой текст; 1 мин","Понимаешь любой написанный текст на общераспространённом языке. Длительность 1 минута."],"Greater":["понимаешь любой текст; 10 мин","Понимаешь любой написанный текст на общераспространённом языке. Длительность 10 минут."]}},"darkvision elixir":{"a":"1 действие (manipulate): выпить","t":"эликсир","x":"","v":{"Lesser":["тёмное зрение на 10 мин","Тёмное зрение на 10 минут."],"Moderate":["тёмное зрение на 1 час","Тёмное зрение на 1 час."],"Greater":["тёмное зрение на 24 часа","Тёмное зрение на 24 часа."]}},"lethargy poison":{"a":"2 действия (manipulate): нанести на оружие","t":"яд, при ранении, сон, incapacitation","x":"Повторные дозы не требуют новых спасбросков; стадию продвигает только провал против продолжающегося действия.","v":{"":["Fortitude КС 18: Slowed, затем сон","Спасбросок Fortitude КС 18, максимальная длительность 4 часа. Стадия 1 — Slowed 1 (1 раунд); стадия 2 — Slowed 1 (1 минута); стадия 3 — без сознания, проверкой Perception не проснуться (1 раунд); стадия 4 — то же (1d4 часа)."]}},"ooze ammunition":{"a":"1 действие (manipulate): активировать боеприпас; любой боеприпас","t":"кислота","x":"Пока цель не сбросит слизь (Escape), она получает штраф скорости и продолжительный урон кислотой. Крит: ещё и Immobilized на 1 раунд. Кто помогает её снять, получает половину продолжительного урона.","v":{"Lesser":["урон кислотой, −5 фт, 1d4 продолж., Escape КС 16","Попадание наносит урон кислотой вместо обычного типа; −5 фт к скорости и 1d4 продолжительного урона кислотой; Escape КС 16."],"Moderate":["урон кислотой, −10 фт, 2d4 продолж., Escape КС 20","Попадание наносит урон кислотой вместо обычного типа; −10 фт к скорости и 2d4 продолжительного урона кислотой; Escape КС 20."],"Greater":["урон кислотой, −10 фт, 3d4 продолж., Escape КС 29","Попадание наносит урон кислотой вместо обычного типа; −10 фт к скорости и 3d4 продолжительного урона кислотой; Escape КС 29."],"Major":["урон кислотой, −15 фт, 4d4 продолж., Escape КС 38","Попадание наносит урон кислотой вместо обычного типа; −15 фт к скорости и 4d4 продолжительного урона кислотой; Escape КС 38."]}},"silver salve":{"a":"1 действие (manipulate), двумя руками","t":"алхимический расходник","x":"Вскрытый флакон тратится сразу целиком.","v":{"":["оружие считается серебром 1 час","На одно оружие ближнего боя, метательное оружие или 10 боеприпасов: на 1 час они считаются серебром для физического урона."]}},"cold iron blanch":{"a":"1 действие: Interact","t":"драгоценный материал","x":"На одно оружие ближнего боя, метательное оружие или 10 боеприпасов; считаются холодным железом для физического урона. На оружии действует указанное время или 10 успешных ударов — что раньше; боеприпас тратится после выстрела. Вскрытый флакон тратится сразу.","v":{"Lesser":["холодное железо на 1 мин","Низкосортное холодное железо: магическое оружие до 8 уровня. Длительность 1 минута."],"Moderate":["холодное железо на 10 мин","Стандартное холодное железо: магическое оружие до 15 уровня. Длительность 10 минут."],"Greater":["холодное железо на 1 час","Высокосортное холодное железо: любое магическое оружие. Длительность 1 час."]}},"diplomat's charcuterie":{"a":"10 минут (manipulate): съесть","t":"алхимическая еда","x":"","v":{"":["+1 Make an Impression и Sense Motive на день","+1 предмет к Diplomacy, чтобы произвести впечатление (Make an Impression), и к Perception для Sense Motive. Держится 24 часа или до следующей подготовки."]}},"witch's finger":{"a":"1 действие (manipulate): съесть","t":"алхимическая еда","x":"","v":{"":["сопр. холоду 3; защита от холода на 8 ч","Сопротивление холоду 3 на 1 час. 8 часов: нет урона от сильного (severe) холода среды, а экстремальный (extreme) холод — как сильный."]}},"mistform elixir":{"a":"1 действие (manipulate): выпить","t":"эликсир, иллюзия, визуальный","x":"По тебе — плоская проверка КС 5. Прятаться (Hide, Sneak) за счёт этого нельзя: где ты, всё равно видно.","v":{"Lesser":["Concealed на 3 раунда","Ты Concealed на 3 раунда."],"Moderate":["Concealed на 1 минуту","Ты Concealed на 1 минуту."],"Greater":["Concealed на 5 минут","Ты Concealed на 5 минут."]}},"antiplague":{"a":"1 действие (manipulate): выпить","t":"эликсир, лечение","x":"Бонус действует и на ежедневный спасбросок от развития болезни.","v":{"Lesser":["+2 Fortitude против болезней на 24 ч","+2 предмет к спасброскам Fortitude против болезней на 24 часа."],"Moderate":["+3 Fortitude против болезней на 24 ч","+3 предмет к спасброскам Fortitude против болезней на 24 часа."],"Greater":["+4 Fortitude против болезней на 24 ч","+4 предмет к спасброскам Fortitude против болезней на 24 часа."],"Major":["+4 против болезней на 24 ч и попытка излечиться","+4 предмет к спасброскам Fortitude против болезней на 24 часа. Сразу можно сделать спасбросок против одной болезни 14 уровня или ниже; успех — болезнь излечена."]}}};
+const tierOf = s => { const m = /\((Minor|Lesser|Moderate|Greater|Major|True)\)\s*$/i.exec(String(s ?? '')); return m ? m[1][0].toUpperCase() + m[1].slice(1).toLowerCase() : ''; };
+function ruOf(name) { const r = RU[baseName(name).toLowerCase()]; if (!r) return null; const v = r.v[tierOf(name)] || r.v[''] || null; return v ? { a: r.a, t: r.t, x: r.x, s: v[0], d: v[1] } : null; }
+let ENp = null;
+function loadEn() {
+  if (!ENp) ENp = fetch('alch-en.json').then(r => { if (!r.ok) throw new Error('http ' + r.status); return r.json(); }).then(a => new Map(a.map(x => [String(x.n).toLowerCase(), x]))).catch(e => { ENp = null; throw e; });
+  return ENp;
+}
+function infoHtml(name) {
+  if (!name) return '';
+  const r = ruOf(name), open = !r || S.enOpen.has(name);
+  const en = `<details class="en" data-en="${esc(name)}"${open ? ' open' : ''}><summary>${r ? 'Полный текст (англ.)' : 'Описание (англ.)'}</summary><div class="ent mute">Загружаю…</div></details>`;
+  return r ? `<div class="info"><p class="ttl">${esc(name)}</p><p><b>${esc(r.d)}</b></p>${r.x ? `<p>${esc(r.x)}</p>` : ''}<p class="hint">${esc(r.a)} · ${esc(r.t)}</p>${en}</div>` : `<div class="info"><p class="ttl">${esc(name)}</p>${en}</div>`;
+}
+function fillEn() {
+  const ds = [...document.querySelectorAll('#sheet details.en[open]')].filter(d => !d.dataset.done);
+  if (!ds.length) return;
+  loadEn().then(m => {
+    for (const d of ds) {
+      const box = d.querySelector('.ent'), x = m.get(String(d.dataset.en).toLowerCase());
+      d.dataset.done = '1';
+      if (!box) continue;
+      box.textContent = '';
+      if (!x) { box.textContent = 'В данных PF2e такого предмета нет.'; continue; }
+      const head = document.createElement('p'); head.className = 'hint'; head.textContent = `${x.n} · ${x.l} ур.${x.p ? ' · ' + x.p : ''} · ${x.t}`; box.appendChild(head);
+      for (const line of String(x.d).split('\n')) { const q = document.createElement('p'); q.textContent = line; box.appendChild(q); }
+      box.classList.remove('mute');
+    }
+  }, () => { for (const d of ds) { d.dataset.done = ''; const box = d.querySelector('.ent'); if (box) box.textContent = 'Не удалось загрузить описание — проверь интернет и открой ещё раз.'; } });
+}
+
+/* ---------- data ---------- */
+function blank() {
+  return {
+    v: 1, name: 'Новый персонаж', level: 1, ancestry: '', heritage: '', background: '', cls: '', sub: '', arch: '', key: 'str',
+    attrs: { str: 0, dex: 0, con: 0, int: 0, wis: 0, cha: 0 },
+    hp: { cur: 16, temp: 0, anc: 8, cls: 8, perLvl: 0, flat: 0 }, dying: 0, wounded: 0, doomed: 0, hero: 1, speed: 25,
+    prof: { perception: 1, fort: 1, ref: 1, will: 1, classdc: 1, unarmored: 1, light: 0, medium: 0, heavy: 0, simple: 1, martial: 0, advanced: 0, unarmed: 1, bombs: 0 },
+    skills: Object.fromEntries(SKILLS.map(s => [s[0], 0])), lores: [], senses: '', languages: 'Common', defenses: '',
+    armor: { name: '', cat: 'light', ac: 0, dexCap: '', check: 0, speedPen: 0, str: '', potency: 0, resilient: 0, bulk: 'L', on: false },
+    shield: { name: '', ac: 2, hard: 0, hp: 0, hpMax: 0, bt: 0, raised: false, bulk: '1', on: false },
+    fam: { on: false, name: 'Фамильяр', kind: '', attr: 'cha', hpPer: 5, hp: 5, speed: 25, moves: '', senses: 'Low-light vision', daily: 2, conds: {}, abilities: [], note: '' },
+    acts: [], strikes: [], conds: {}, effects: [], counters: [], prepCap: '', prep: [], formulas: [], items: [], coins: { pp: 0, gp: 15, sp: 0, cp: 0 },
+    feats: [], features: [], notes: []
+  };
+}
+function norm(src) {
+  const b = blank(), o = src && typeof src === 'object' && !Array.isArray(src) ? src : {};
+  for (const k of Object.keys(b)) {
+    if (o[k] == null) o[k] = clone(b[k]);
+    else if (Array.isArray(b[k])) o[k] = Array.isArray(o[k]) ? o[k].filter(x => x && typeof x === 'object').map(x => (x.id ? x : { ...x, id: uid() })) : [];
+    else if (typeof b[k] === 'object') { if (typeof o[k] !== 'object' || Array.isArray(o[k])) o[k] = clone(b[k]); else for (const kk of Object.keys(b[k])) if (o[k][kk] == null) o[k][kk] = b[k][kk]; }
+  }
+  for (const a of o.acts) a.targets = Array.isArray(a.targets) ? a.targets.filter(t => t && typeof t === 'object' && t.who).map(t => (t.id ? t : { ...t, id: uid() })) : [];
+  for (const e of o.effects) e.mods = Array.isArray(e.mods) ? e.mods.filter(m => m && typeof m === 'object').map(m => (m.id ? m : { ...m, id: uid() })) : [];
+  return o;
+}
+
+/* ---------- rules ---------- */
+const lvl = c => Math.max(1, Math.min(20, num(c.level, 1)));
+const at = (c, k) => num(c.attrs && c.attrs[k]);
+const pb = (c, r) => (r > 0 ? r * 2 + lvl(c) : 0);
+const atag = k => (k === 'str' || k === 'dex' || k === 'con' ? k : 'mental');
+function evalF(c, expr) {
+  const s = String(expr ?? '').replace(/\s+/g, '').toLowerCase();
+  if (!s) return 0;
+  const vars = { lvl: lvl(c), level: lvl(c), str: at(c, 'str'), dex: at(c, 'dex'), con: at(c, 'con'), int: at(c, 'int'), wis: at(c, 'wis'), cha: at(c, 'cha') };
+  let i = 0;
+  const prim = () => {
+    if (s[i] === '(') { i++; const v = sum(); if (s[i] === ')') i++; return v; }
+    if (s[i] === '-') { i++; return -prim(); }
+    let m = /^\d+(\.\d+)?/.exec(s.slice(i)); if (m) { i += m[0].length; return parseFloat(m[0]); }
+    m = /^[a-z]+/.exec(s.slice(i)); if (m) { i += m[0].length; return vars[m[0]] ?? 0; }
+    i++; return 0;
+  };
+  const prod = () => { let v = prim(); while (s[i] === '*' || s[i] === '/') { const o = s[i++], r = prim(); v = o === '*' ? v * r : r ? v / r : 0; } return v; };
+  const sum = () => { let v = prod(); while (s[i] === '+' || s[i] === '-') { const o = s[i++], r = prod(); v = o === '+' ? v + r : v - r; } return v; };
+  const v = sum();
+  return Number.isFinite(v) ? Math.floor(v + 1e-9) : 0;
+}
+function stack(list) {
+  const best = {}, worst = {}, flat = [];
+  for (const m of list) {
+    if (!m.v) continue;
+    if (!m.type || m.type === 'untyped') { flat.push(m); continue; }
+    const t = m.v > 0 ? best : worst;
+    if (!t[m.type] || Math.abs(m.v) > Math.abs(t[m.type].v)) t[m.type] = m;
+  }
+  const parts = [...Object.values(best), ...Object.values(worst), ...flat];
+  return { sum: parts.reduce((a, m) => a + m.v, 0), parts, dropped: list.filter(m => m.v && !parts.includes(m)) };
+}
+function tenths(b) {
+  const s = String(b ?? '').trim().toUpperCase();
+  if (!s || s === '—' || s === '-' || s === '0') return 0;
+  if (s === 'L' || s === 'Л') return 1;
+  const n = parseFloat(s.replace(',', '.'));
+  return Number.isFinite(n) && n > 0 ? Math.round(n * 10) : 0;
+}
+function BUL(c) {
+  const items = c.items, by = Object.fromEntries(items.map(i => [i.id, i])), inside = {}, free = {};
+  let t = 0;
+  for (const i of items) {
+    const w = tenths(i.bulk) * Math.ceil(Math.max(0, num(i.qty, 1)) / Math.max(1, num(i.per, 1)));
+    const box = i.cont && i.cont !== i.id && by[i.cont] && by[i.cont].bag ? i.cont : '';
+    if (box) inside[box] = (inside[box] || 0) + w; else t += w;
+  }
+  for (const [id, w] of Object.entries(inside)) { const bag = by[id].bag, f = bag === 'magic' ? w : bag === 'pack' ? Math.min(w, 20) : 0; free[id] = f; t += w - f; }
+  if (c.armor.on) t += tenths(c.armor.bulk);
+  if (c.shield.on) t += tenths(c.shield.bulk);
+  const coins = ['pp', 'gp', 'sp', 'cp'].reduce((a, k) => a + Math.max(0, num(c.coins[k])), 0);
+  t += Math.floor(coins / 1000) * 10;
+  const s = at(c, 'str');
+  return { t, b: Math.floor(t / 10), enc: 5 + s, max: 10 + s, inside, free };
+}
+const encumbered = c => { const k = BUL(c); return k.b > k.enc; };
+function condMods(c, tags, conds = c.conds, enc = null) {
+  const o = [], T = t => tags.includes(t), v = k => num(conds[k]), add = (src, type, val) => o.push({ src, type, v: val });
+  if (T('check')) { if (v('frightened')) add('Frightened ' + v('frightened'), 'status', -v('frightened')); if (v('sickened')) add('Sickened ' + v('sickened'), 'status', -v('sickened')); }
+  const cl = Math.max(v('clumsy'), (enc ?? encumbered(c)) ? 1 : 0);
+  if (cl && T('dex')) add(v('clumsy') >= cl ? 'Clumsy ' + cl : 'Encumbered (clumsy 1)', 'status', -cl);
+  if (v('enfeebled') && T('str')) add('Enfeebled ' + v('enfeebled'), 'status', -v('enfeebled'));
+  if (v('drained') && T('con')) add('Drained ' + v('drained'), 'status', -v('drained'));
+  if (v('stupefied') && T('mental')) add('Stupefied ' + v('stupefied'), 'status', -v('stupefied'));
+  if (v('fatigued') && (T('ac') || T('save'))) add('Fatigued', 'status', -1);
+  if (v('unconscious') && (T('ac') || T('perception') || T('ref'))) add('Unconscious', 'status', -4);
+  if (v('fascinated') && (T('perception') || T('skill'))) add('Fascinated', 'status', -2);
+  if (v('blinded') && T('perception')) add('Blinded', 'status', -4);
+  if (T('ac')) { const k = OFFG.find(x => v(x)); if (k) add(k === 'off-guard' ? 'Off-guard' : CD[k].n + ' → off-guard', 'circumstance', -2); }
+  if (v('prone') && T('attack')) add('Prone', 'circumstance', -2);
+  return o;
+}
+function effMods(c, tags) {
+  const o = [];
+  for (const e of c.effects) if (e.on) for (const m of e.mods) if (m.t !== 'dexcap' && tags.includes(m.t)) o.push({ src: e.name || 'Эффект', type: m.type || 'untyped', v: num(m.v) });
+  return o;
+}
+function calc(c, base, tags, own = []) {
+  const st = stack([...own, ...condMods(c, tags), ...effMods(c, tags)]);
+  const adj = st.parts.filter(m => !own.includes(m)).reduce((a, m) => a + m.v, 0);
+  return { total: base.reduce((a, p) => a + p.v, 0) + st.sum, base, mods: st.parts, dropped: st.dropped, adj };
+}
+function ACv(c) {
+  const a = c.armor.on ? c.armor : null, cat = a ? a.cat || 'light' : 'unarmored', r = num(c.prof[cat]);
+  let cap = a && String(a.dexCap ?? '').trim() !== '' ? num(a.dexCap, 99) : 99;
+  for (const e of c.effects) if (e.on) for (const m of e.mods) if (m.t === 'dexcap') cap = Math.min(cap, num(m.v, 99));
+  const d = Math.min(at(c, 'dex'), cap), own = [];
+  if (a) { const b = num(a.ac) + num(a.potency); if (b) own.push({ src: (a.name || 'Доспех') + (num(a.potency) ? ' +' + num(a.potency) : ''), type: 'item', v: b }); }
+  if (c.shield.on && c.shield.raised) own.push({ src: (c.shield.name || 'Щит') + ' поднят', type: 'circumstance', v: num(c.shield.ac) });
+  const catN = (ARM.find(x => x[0] === cat) || ARM[0])[1];
+  return calc(c, [{ src: 'База', v: 10 }, { src: 'Dex' + (d < at(c, 'dex') ? ' (потолок ' + cap + ')' : ''), v: d }, { src: catN + ': ' + RN[r], v: pb(c, r) }], ['check', 'ac', 'dex'], own);
+}
+const SV = { fort: ['con', 'Fortitude'], ref: ['dex', 'Reflex'], will: ['wis', 'Will'] };
+function SVv(c, k) {
+  const a = SV[k][0], r = num(c.prof[k]), own = c.armor.on && num(c.armor.resilient) ? [{ src: 'Resilient', type: 'item', v: num(c.armor.resilient) }] : [];
+  return calc(c, [{ src: ATTR[a], v: at(c, a) }, { src: RN[r], v: pb(c, r) }], ['check', 'save', k, atag(a)], own);
+}
+function PEv(c) { const r = num(c.prof.perception); return calc(c, [{ src: 'Wis', v: at(c, 'wis') }, { src: RN[r], v: pb(c, r) }], ['check', 'perception', 'mental']); }
+function CDv(c) { const k = ATTR[c.key] ? c.key : 'str', r = num(c.prof.classdc); return calc(c, [{ src: 'База', v: 10 }, { src: ATTR[k], v: at(c, k) }, { src: RN[r], v: pb(c, r) }], ['check', 'classdc', atag(k)]); }
+function acp(c, a) {
+  const ar = c.armor;
+  if (!ar.on || !num(ar.check) || (a !== 'str' && a !== 'dex')) return 0;
+  if (String(ar.str ?? '').trim() !== '' && at(c, 'str') >= num(ar.str)) return 0;
+  return -Math.abs(num(ar.check));
+}
+function SKv(c, k) {
+  const s = SK[k], r = num(c.skills[k]), p = acp(c, s[2]), base = [{ src: ATTR[s[2]], v: at(c, s[2]) }, { src: RN[r], v: pb(c, r) }];
+  if (p) base.push({ src: 'Штраф доспеха', v: p });
+  return calc(c, base, ['check', 'skill', 's:' + k, atag(s[2])]);
+}
+function LOv(c, l) { const r = num(l.rank); return calc(c, [{ src: 'Int', v: at(c, 'int') }, { src: RN[r], v: pb(c, r) }], ['check', 'skill', 'lore', 'mental']); }
+function STv(c, s) {
+  const a = s.attr === 'finesse' ? (at(c, 'dex') >= at(c, 'str') ? 'dex' : 'str') : s.attr === 'str' ? 'str' : 'dex';
+  const r = num(c.prof[s.prof || 'simple']), own = num(s.item) ? [{ src: 'Бонус предмета', type: 'item', v: num(s.item) }] : [];
+  const tags = ['check', 'attack', 'att:' + a, atag(a)];
+  if (s.kind === 'bomb') tags.push('bomb');
+  return calc(c, [{ src: ATTR[a], v: at(c, a) }, { src: (WPN.find(x => x[0] === s.prof) || WPN[0])[1] + ': ' + RN[r], v: pb(c, r) }], tags, own);
+}
+function SPv(c) {
+  const base = [{ src: 'Базовая', v: num(c.speed, 25) }], a = c.armor;
+  if (a.on && num(a.speedPen)) { let p = -Math.abs(num(a.speedPen)); if (String(a.str ?? '').trim() !== '' && at(c, 'str') >= num(a.str)) p = Math.min(0, p + 5); if (p) base.push({ src: 'Доспех', v: p }); }
+  const own = encumbered(c) ? [{ src: 'Encumbered', type: 'untyped', v: -10 }] : [];
+  const st = stack([...own, ...effMods(c, ['speed'])]);
+  return { total: Math.max(5, base.reduce((x, p) => x + p.v, 0) + st.sum), base, mods: st.parts, dropped: st.dropped, adj: st.sum, unit: 1 };
+}
+function maxHP(c) { const l = lvl(c), h = c.hp; return Math.max(1, num(h.anc) + (num(h.cls) + at(c, 'con')) * l + num(h.perLvl) * l + num(h.flat) - num(c.conds.drained) * l); }
+
+/* ---------- state & storage ---------- */
+const S = { mode: 'loading', db: null, ro: false, loaded: false, chars: {}, cur: null, tab: 'combat', edit: false, undo: [], dirty: new Set(), saving: {}, again: {}, timers: {}, note: '', status: 'loading', fq: '', sheetFn: null, sheetT: '', enOpen: new Set() };
+const LS = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } } };
+const cur = () => (S.cur ? S.chars[S.cur] : null);
+function pickCur() {
+  if (S.cur && S.chars[S.cur]) return;
+  const saved = LS.get('pf2t:cur');
+  if (saved && S.chars[saved]) S.cur = saved;
+  else S.cur = Object.keys(S.chars).sort((a, b) => String(S.chars[a].name).localeCompare(String(S.chars[b].name)))[0] || null;
+  if (S.cur) LS.set('pf2t:cur', S.cur);
+}
+let persistAsked = false;
+function saveLocal() {
+  if (OFFLINE && !persistAsked) { persistAsked = true; try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) { /* ignore */ } } if (!LS.set('pf2t:chars', JSON.stringify(S.chars))) S.note = 'Браузер не даёт ничего сохранить — перед закрытием сделай экспорт (меню ☰).'; }
+function touch(id = S.cur) {
+  if (!id || !S.chars[id]) return;
+  S.chars[id].updatedAt = Date.now();
+  if (S.mode === 'db') { S.dirty.add(id); S.status = 'saving'; clearTimeout(S.timers[id]); S.timers[id] = setTimeout(() => flush(id), 700); }
+  else if (S.mode === 'local') saveLocal();
+}
+async function flush(id) {
+  if (S.mode !== 'db' || !S.chars[id]) return;
+  if (S.saving[id]) { S.again[id] = true; return; }
+  clearTimeout(S.timers[id]);
+  S.saving[id] = true; S.dirty.delete(id); S.status = 'saving'; updStatus();
+  const body = clone(S.chars[id]);
+  for (let k = 0; k < 2; k++) {
+    try { await S.db.doc('chars/' + id).set(body); break; }
+    catch (e) {
+      if (e && e.code === 'unavailable' && k === 0) { await new Promise(r => setTimeout(r, 600 + Math.random() * 900)); continue; }
+      S.saving[id] = false; S.dirty.add(id); dbErr(e); return;
+    }
+  }
+  S.saving[id] = false;
+  if (S.again[id] || S.dirty.has(id)) { S.again[id] = false; flush(id); return; }
+  if (!S.dirty.size && !Object.values(S.saving).some(Boolean)) { S.status = 'saved'; if (S.note.startsWith('Связь')) S.note = ''; updStatus(); }
+}
+function dbErr(e) {
+  const code = e && e.code;
+  if (['revoked', 'not_granted', 'capability_disabled', 'capability_removed'].includes(code)) { S.ro = true; S.note = 'Хранилище больше недоступно — лист только для просмотра.'; }
+  else if (code === 'invalid_argument') { S.ro = true; S.note = 'Нет прав на изменение этого листа — только просмотр.'; }
+  else if (code === 'quota_exceeded') { S.status = 'err'; S.note = 'Хранилище заполнено — последние изменения не сохранились.'; }
+  else if (code === 'resource_exhausted') { S.status = 'err'; S.note = 'Слишком частые сохранения. Подожди немного и измени что-нибудь ещё раз.'; }
+  else { S.status = 'err'; S.note = 'Связь с хранилищем прервалась. Последние изменения могут не сохраниться — проверь позже.'; }
+  render();
+}
+function startLocal() {
+  S.mode = 'local'; S.status = 'local';
+  try { const o = JSON.parse(LS.get('pf2t:chars') || '{}'); for (const [id, c] of Object.entries(o)) S.chars[id] = norm(c); } catch (e) { /* empty */ }
+  S.loaded = true; pickCur(); render();
+}
+async function boot() {
+  if (OFFLINE && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  const h = location.hash.slice(1);
+  if (TABS.some(t => t[0] === h)) S.tab = h;
+  render();
+  let db = null;
+  try { db = window.claude && window.claude.use ? await window.claude.use('db') : null; } catch (e) { db = null; }
+  if (!db) { startLocal(); return; }
+  S.db = db; S.mode = 'db';
+  try { const u = await window.claude.use('user'); const w = u && u.can ? await u.can('data.write') : null; if (w === false) S.ro = true; } catch (e) { /* unknown */ }
+  const timer = setTimeout(() => { S.note = 'Хранилище пока не отвечает — данные могут быть неактуальны.'; render(); }, 10000);
+  db.collection('chars').onSnapshot(snap => {
+    if (!snap.metadata.fromCache) { clearTimeout(timer); S.loaded = true; if (S.note.startsWith('Хранилище пока')) S.note = ''; }
+    const before = JSON.stringify([S.cur, cur(), Object.keys(S.chars).sort()]);
+    for (const d of snap.docs) { if (S.dirty.has(d.id) || S.saving[d.id]) continue; const v = d.data(); if (v) S.chars[d.id] = norm(clone(v)); }
+    if (!snap.metadata.fromCache) { const ids = new Set(snap.docs.map(d => d.id)); for (const id of Object.keys(S.chars)) if (!ids.has(id) && !S.dirty.has(id) && !S.saving[id]) delete S.chars[id]; }
+    if (S.status === 'loading' && S.loaded) S.status = 'saved';
+    pickCur();
+    if (!S.first || JSON.stringify([S.cur, cur(), Object.keys(S.chars).sort()]) !== before) { S.first = true; soft(); }
+  }, e => { clearTimeout(timer); S.loaded = true; dbErr(e); });
+}
+
+/* ---------- mutations ---------- */
+function snap() { const c = cur(); if (!c) return; S.undo.push({ id: S.cur, j: JSON.stringify(c) }); if (S.undo.length > 60) S.undo.shift(); }
+function ref(c, path) {
+  const segs = String(path).split('.');
+  let o = c;
+  for (let i = 0; i < segs.length - 1; i++) {
+    const s = segs[i], h = s.indexOf('#');
+    if (h >= 0) { const arr = o[s.slice(0, h)]; o = Array.isArray(arr) ? arr.find(x => x && x.id === s.slice(h + 1)) : null; }
+    else { if (o[s] == null || typeof o[s] !== 'object') o[s] = {}; o = o[s]; }
+    if (!o) return [null];
+  }
+  return [o, segs[segs.length - 1]];
+}
+function setF(path, raw, t) {
+  const c = cur();
+  if (!c) return false;
+  const [o, k] = ref(c, path);
+  if (!o) return false;
+  let v = raw;
+  if (t === 'n') v = num(raw); else if (t === 'b') v = !!raw; else v = String(raw ?? '').slice(0, 6000);
+  if (path === 'level') v = Math.max(1, Math.min(20, num(v, 1)));
+  if (o[k] === v) return false;
+  snap(); o[k] = v;
+  if (/^formulas#[^.]+\.name$/.test(path)) {
+    const a = ALCH.get(baseName(v).toLowerCase());
+    if (a) { o.name = a.n; o.lvl = a.v[0].l; o.kind = a.k; o.tiers = ''; }
+  }
+  return true;
+}
+function commit() { touch(); render(); refreshSheet(); }
+let ptr = false, pend = false;
+function soft() { if (ptr) { pend = true; return; } render(); refreshSheet(); }
+document.addEventListener('pointerdown', () => { ptr = true; }, true);
+const up = () => { ptr = false; if (pend) setTimeout(() => { if (pend) { render(); refreshSheet(); } }, 0); };
+document.addEventListener('pointerup', up, true);
+document.addEventListener('pointercancel', up, true);
+let tT;
+function toast(m) { const t = $('#toast'); t.textContent = m; t.hidden = false; clearTimeout(tT); tT = setTimeout(() => { t.hidden = true; }, 2800); }
+
+/* ---------- field helpers ---------- */
+const dis = () => (S.ro ? ' disabled' : '');
+const fnum = (p, v, lab, ex = '') => `<input class="in n" id="${idOf(p)}" type="number" inputmode="numeric" data-f="${esc(p)}" data-t="n" value="${esc(num(v))}" aria-label="${esc(lab)}" ${ex}${dis()}>`;
+const ftxt = (p, v, lab, ph = '', ex = '') => `<input class="in" id="${idOf(p)}" data-f="${esc(p)}" data-t="s" value="${esc(v)}" aria-label="${esc(lab)}" placeholder="${esc(ph)}" autocomplete="off" ${ex}${dis()}>`;
+const fsel = (p, v, opts, lab) => `<select class="in" id="${idOf(p)}" data-f="${esc(p)}" data-t="s" aria-label="${esc(lab)}"${dis()}>${opts.map(([k, n]) => `<option value="${esc(k)}"${String(k) === String(v) ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select>`;
+const farea = (p, v, lab, rows = 5) => `<textarea class="in" id="${idOf(p)}" data-f="${esc(p)}" data-t="s" rows="${rows}" aria-label="${esc(lab)}"${dis()}>${esc(v)}</textarea>`;
+const fchk = (p, v, lab) => `<label class="chk"><input type="checkbox" id="${idOf(p)}" data-f="${esc(p)}" data-t="b"${v ? ' checked' : ''}${dis()}> ${esc(lab)}</label>`;
+const fld = (lab, html) => `<label class="fld"><span>${esc(lab)}</span>${html}</label>`;
+const frank = (p, v) => `<span class="rk">${RK.map((r, i) => `<button type="button" class="rkb${num(v) === i ? ' on' : ''}" data-a="set" data-f="${esc(p)}" data-v="${i}" aria-pressed="${num(v) === i}" aria-label="${RN[i]}">${r}</button>`).join('')}</span>`;
+const step = (p, v, min, max, lab) => `<span class="step"><button type="button" data-a="inc" data-f="${esc(p)}" data-v="-1" data-min="${min}" data-max="${max}" aria-label="${esc(lab)}: минус 1">−</button><b>${num(v)}</b><button type="button" data-a="inc" data-f="${esc(p)}" data-v="1" data-min="${min}" data-max="${max}" aria-label="${esc(lab)}: плюс 1">+</button></span>`;
+const delBtn = (k, id) => `<div class="btns end"><button class="btn danger" data-a="del" data-k="${k}" data-id="${esc(id)}">Удалить</button></div>`;
+const dirOf = a => (a > 0 ? ' up' : a < 0 ? ' down' : '');
+
+/* ---------- views ---------- */
+function statusHtml() {
+  const k = S.ro ? 'ro' : S.mode === 'local' ? 'local' : S.status;
+  const m = { loading: ['busy', 'загрузка…'], saving: ['busy', 'сохраняю…'], saved: ['', 'сохранено'], local: OFFLINE ? ['', 'на этом устройстве'] : ['warn', 'только этот браузер'], ro: ['', 'только просмотр'], err: ['warn', 'не сохранено'] }[k] || ['', ''];
+  return `<span class="dot ${m[0]}" title="${m[1]}"></span>${k === 'saved' ? `<span class="sr">${m[1]}</span>` : m[1] + ' · '}`;
+}
+function updStatus() { const el = $('.st'); if (el) el.innerHTML = statusHtml(); }
+function topBar(c) {
+  if (!c) return `<header class="top"><div class="who"><h1>Трекер PF2e</h1><p><span class="st">${statusHtml()}</span>персонажи Pathfinder 2e</p></div><button class="ib" data-a="menu" aria-label="Меню">☰</button></header>`;
+  const mx = maxHP(c), hp = Math.max(0, Math.min(num(c.hp.cur), mx)), tmp = num(c.hp.temp);
+  const line = [`Ур. ${lvl(c)}`, c.cls, c.sub].filter(Boolean).map(esc).join(' · ');
+  return `<header class="top"><div class="who"><h1>${esc(c.name || 'Без имени')}</h1><p><span class="st">${statusHtml()}</span>${S.tab !== 'combat' ? `<b>${hp}/${mx}${tmp ? ' +' + tmp : ''} HP</b> · ` : ''}${line}</p></div>
+<button class="ib" data-a="undo" aria-label="Отменить последнее"${S.undo.some(u => u.id === S.cur) ? '' : ' disabled'}>↶</button>
+${S.ro ? '' : `<button class="ib" data-a="edit" aria-pressed="${S.edit}" aria-label="Режим правки">✎</button>`}
+<button class="ib" data-a="menu" aria-label="Меню">☰</button></header>`;
+}
+function tabsBar() { return `<nav class="tabs" role="tablist" aria-label="Разделы листа">${TABS.filter(([k]) => k !== 'fam' || (cur() && cur().fam.on)).map(([k, n]) => `<button class="tab" role="tab" data-a="tab" data-v="${k}" aria-selected="${S.tab === k}">${n}</button>`).join('')}</nav>`; }
+function render() {
+  pend = false;
+  const app = $('#app'), a = document.activeElement, fid = a && a.id && app.contains(a) ? a.id : null;
+  let sel = null;
+  try { if (fid && a.selectionStart != null) sel = [a.selectionStart, a.selectionEnd]; } catch (e) { sel = null; }
+  const c = cur();
+  let body;
+  if (!c && !S.loaded) body = '<div class="empty"><p class="mute">Загружаю лист…</p></div>';
+  else if (!c) body = `<div class="empty"><h2>Персонажей пока нет</h2><p class="mute">Создай лист с нуля или вставь экспорт.</p>${S.ro ? '' : '<div class="btns"><button class="btn red" data-a="cnew">Создать персонажа</button><button class="btn" data-a="imp">Импорт JSON</button></div>'}</div>`;
+  else body = ({ combat: vCombat, skills: vSkills, res: vRes, gear: vGear, feats: vFeats, fam: c.fam.on ? vFam : vCombat, notes: vNotes }[S.tab] || vCombat)(c);
+  app.innerHTML = `<div class="chrome">${topBar(c)}${c ? tabsBar() : ''}</div><main>${S.note ? `<div class="note">${esc(S.note)}</div>` : ''}${body}</main>`;
+  if (fid) { const n = document.getElementById(fid); if (n) { n.focus({ preventScroll: true }); try { if (sel) n.setSelectionRange(sel[0], sel[1]); } catch (e) { /* number inputs */ } } }
+}
+
+function tile(key, label, x, rank, extra = '') {
+  const dc = key === 'ac' || key === 'classdc' || key === 'fam:ac';
+  return `<button class="tile${dirOf(x.adj)}" data-a="why" data-k="${key}">${extra}<span class="lbl">${label}</span><span class="v">${x.unit ? x.total + '<small>фт</small>' : dc ? x.total : sg(x.total)}</span><span class="r">${rank != null ? RK[rank] : ''}${x.adj ? (x.adj > 0 ? ' ▴' : ' ▾') : ''}</span></button>`;
+}
+function vCombat(c) {
+  const mx = maxHP(c), hp = Math.max(0, Math.min(num(c.hp.cur), mx)), tmp = Math.max(0, num(c.hp.temp));
+  const p = hp / mx * 100, tp = Math.min(100 - p, tmp / mx * 100), dm = Math.max(1, 4 - num(c.doomed));
+  const dying = Array.from({ length: dm }, (_, i) => `<button class="pip${num(c.dying) > i ? ' on' : ''}" data-a="dying" data-v="${i + 1}" aria-label="Dying ${i + 1}"></button>`).join('');
+  const hero = [1, 2, 3].map(i => `<button class="pip hero${num(c.hero) >= i ? ' on' : ''}" data-a="hero" data-v="${i}" aria-label="Очки героизма: ${i}"></button>`).join('');
+  const hpCard = `<section class="card"><h2>Хиты${tmp ? `<span class="tag t">+${tmp} временных</span>` : ''}<span class="sp"></span>${num(c.dying) ? `<span class="tag r">Dying ${num(c.dying)}</span>` : ''}</h2>
+<div class="hpbig"><b>${hp}</b><span>/ ${mx}</span></div>
+<div class="vial" role="img" aria-label="${hp} из ${mx} хитов${tmp ? ', ещё ' + tmp + ' временных' : ''}"><i class="liq" style="width:${p.toFixed(1)}%"></i><i class="tmp" style="left:${p.toFixed(1)}%;width:${tp.toFixed(1)}%"></i></div>
+<div class="hpctl"><input id="hp-amt" class="in n" type="number" inputmode="numeric" min="0" placeholder="0" aria-label="Сколько хитов"${dis()}><button class="btn red" data-a="dmg">Урон</button><button class="btn" data-a="heal">Лечение</button><button class="btn teal" data-a="thp">Врем.</button></div>
+<div class="kvgrid"><div class="kv"><span>Dying</span><span class="pips">${dying}</span></div><div class="kv"><span>Очки героизма</span><span class="pips">${hero}</span></div><div class="kv"><span>Wounded</span>${step('wounded', c.wounded, 0, 3, 'Wounded')}</div><div class="kv"><span>Doomed</span>${step('doomed', c.doomed, 0, 3, 'Doomed')}</div></div>
+${S.edit ? `<div class="edit"><p class="hint">Максимум = хиты происхождения + (хиты класса + Con) × уровень + бонусы.</p><div class="grid2">${fld('Хиты происхождения', fnum('hp.anc', c.hp.anc, 'Хиты происхождения'))}${fld('Хиты класса за уровень', fnum('hp.cls', c.hp.cls, 'Хиты класса'))}${fld('Бонус за уровень (Toughness: 1)', fnum('hp.perLvl', c.hp.perLvl, 'Бонус за уровень'))}${fld('Плоский бонус', fnum('hp.flat', c.hp.flat, 'Плоский бонус'))}${fld('Текущие', fnum('hp.cur', c.hp.cur, 'Текущие хиты'))}${fld('Временные', fnum('hp.temp', c.hp.temp, 'Временные хиты'))}</div></div>` : ''}</section>`;
+
+  const cat = c.armor.on ? c.armor.cat || 'light' : 'unarmored', sh = c.shield;
+  const shield = '<svg class="shd" viewBox="0 0 60 68" aria-hidden="true"><path d="M30 3 55 12v21c0 16-11 26-25 32C16 59 5 49 5 33V12z"/></svg>';
+  let def = `<section class="card"><h2>Защита и проверки</h2><div class="stats">${tile('ac', 'AC', ACv(c), num(c.prof[cat]), shield)}${tile('fort', 'Fort', SVv(c, 'fort'), num(c.prof.fort))}${tile('ref', 'Reflex', SVv(c, 'ref'), num(c.prof.ref))}${tile('will', 'Will', SVv(c, 'will'), num(c.prof.will))}${tile('perception', 'Perception', PEv(c), num(c.prof.perception))}${tile('classdc', 'Class DC', CDv(c), num(c.prof.classdc))}${tile('speed', 'Скорость', SPv(c), null)}${sh.on ? `<button class="tile${sh.raised ? ' raised' : ''}" data-a="raise" aria-pressed="${!!sh.raised}"><span class="lbl">Щит</span><span class="v">${sg(num(sh.ac))}</span><span class="r">${sh.raised ? 'поднят' : 'поднять'}</span></button>` : '<div class="tile ghost" aria-hidden="true"></div>'}</div>`;
+  if (sh.on) def += `<div class="shrow"><span><b>${esc(sh.name || 'Щит')}</b> · твёрдость ${num(sh.hard)} · BT ${num(sh.bt)}${num(sh.hp) <= num(sh.bt) ? ' · <b class="down">сломан</b>' : ''}</span>${step('shield.hp', sh.hp, 0, Math.max(0, num(sh.hpMax)), 'Хиты щита')}<span class="mute">из ${num(sh.hpMax)}</span></div>`;
+  if (c.defenses) def += `<p class="line"><b>Сопротивления и слабости:</b> ${esc(c.defenses)}</p>`;
+  if (c.senses) def += `<p class="line"><b>Чувства:</b> ${esc(c.senses)}</p>`;
+  if (S.edit) {
+    const r = (k, n) => `<div class="pr"><span>${n}</span>${frank('prof.' + k, c.prof[k])}</div>`;
+    def += `<div class="edit"><h4>Мастерство</h4>${r('perception', 'Perception')}${r('fort', 'Fortitude')}${r('ref', 'Reflex')}${r('will', 'Will')}${r('classdc', 'Class DC')}${fld('Ключевая характеристика', fsel('key', c.key, Object.entries(ATTR), 'Ключевая характеристика'))}<h4>Защита</h4>${ARM.map(([k, n]) => r(k, n)).join('')}<h4>Оружие</h4>${WPN.map(([k, n]) => r(k, n)).join('')}<div class="grid2">${fld('Скорость, фт', fnum('speed', c.speed, 'Скорость'))}</div>${fld('Сопротивления, слабости, иммунитеты', ftxt('defenses', c.defenses, 'Сопротивления'))}</div>`;
+  } else def += '<p class="hint">Тап по числу — из чего оно сложено.</p>';
+  def += '</section>';
+
+  const act = CONDS.filter(x => num(c.conds[x[0]]) > 0), enc = encumbered(c);
+  const chips = act.map(x => `<button class="chip" data-a="cond" data-k="${x[0]}">${x[1]}${x[2] ? ` <b>${num(c.conds[x[0]])}</b>` : ''}</button>`).join('') + (enc ? '<button class="chip auto" data-a="tab" data-v="gear">Encumbered · из-за Bulk</button>' : '');
+  const conds = `<section class="card"><h2>Состояния<span class="sp"></span><button class="btn sm" data-a="cadd">+ Добавить</button></h2>${chips ? `<div class="chips">${chips}</div>` : '<p class="hint">Активных нет.</p>'}${act.length ? `<ul class="clist">${act.map(x => `<li><b>${x[1]}${x[2] ? ' ' + num(c.conds[x[0]]) : ''}:</b> ${esc(cdesc(x[0], num(c.conds[x[0]])))}</li>`).join('')}</ul>` : ''}</section>`;
+
+  const eff = `<section class="card"><h2>Эффекты<span class="sp"></span><button class="btn sm" data-a="eadd">+ Эффект</button></h2>${c.effects.map(e => `<div class="erow"><button class="sw" data-a="eon" data-id="${esc(e.id)}" aria-pressed="${!!e.on}" aria-label="Включить: ${esc(e.name)}"></button><button class="nm" data-a="ed" data-k="effect" data-id="${esc(e.id)}"><b>${esc(e.name || 'Эффект')}</b><small>${esc(e.mods.map(modTxt).join(', ') || e.note || 'без модификаторов')}</small></button></div>`).join('') || '<p class="hint">Мутагены, баффы, зелья: включил — числа на листе пересчитались.</p>'}</section>`;
+
+  const strikes = c.strikes.map(s => {
+    const x = STv(c, s), m = s.agile ? [4, 8] : [5, 10];
+    const am = s.ammo && c.items.find(i => i.id === s.ammo);
+    return `<div class="strk"><button class="row strike" data-a="ed" data-k="strike" data-id="${esc(s.id)}"><span class="nm"><b>${esc(s.name || 'Удар')}</b><small>${esc([s.dmg, s.traits].filter(Boolean).join(' · '))}</small></span><span class="atk${dirOf(x.adj)}"><b>${sg(x.total)}</b><small>${sg(x.total - m[0])} / ${sg(x.total - m[1])}</small></span></button>${am ? `<div class="ammo${num(am.qty, 1) ? '' : ' down'}"><span>${esc(am.name || 'Боеприпасы')}</span>${step('items#' + am.id + '.qty', am.qty, 0, 9999, am.name || 'Боеприпасы')}</div>` : ''}</div>`;
+  }).join('');
+  const st = `<section class="card"><h2>Удары<span class="sp"></span><button class="btn sm" data-a="new" data-k="strike">+ Удар</button></h2>${strikes ? `<div class="rows">${strikes}</div><p class="hint">Справа — бонус атаки, ниже — со штрафом за повторную атаку.</p>` : '<p class="hint">Добавь оружие или бомбу — бонус атаки посчитается сам.</p>'}</section>`;
+  return `<div class="cards">${hpCard}${def}${conds}${eff}${st}${actsCard(c)}</div>`;
+}
+const COST = { '1': '◆', '2': '◆◆', '3': '◆◆◆', r: '⟲', f: '◇', '': '' };
+const fmtDesc = (c, s) => esc(s).replace(/\{([^}]+)\}/g, (_, e) => String(evalF(c, e)));
+function actsCard(c) {
+  const rows = c.acts.map(a => {
+    const k = String(a.chk || '').startsWith('s:') ? a.chk.slice(2) : '', ck = SK[k] ? SKv(c, k) : null;
+    const imm = a.imm ? `<div class="imm"><span class="lbl">Иммунны до нового дня</span><div class="chips">${a.targets.map(t => `<button class="chip" data-a="immdel" data-id="${esc(a.id)}" data-t="${esc(t.id)}" aria-label="Снять иммунитет: ${esc(t.who)}">${esc(t.who)} ✕</button>`).join('') || '<span class="mute">пока никого</span>'}</div><div class="immadd"><input class="in" id="imm-${esc(a.id)}" placeholder="Кого вылечил" aria-label="Кого вылечил" autocomplete="off"${dis()}><button class="btn sm" data-a="immadd" data-id="${esc(a.id)}">Отметить</button></div></div>` : '';
+    const un = a.unst ? `<div class="kv"><span>Инновация</span><button class="tag ${a.blocked ? 'r' : 't'}" data-a="ablock" data-id="${esc(a.id)}" aria-pressed="${!!a.blocked}">${a.blocked ? 'нестабильна' : 'готова'}</button></div>${a.blocked ? '<p class="hint" style="margin:0 6px">Unstable-действия недоступны, пока не перенастроишь инновацию — 10 минут.</p>' : ''}` : '';
+    return `<div class="act"><div class="acth"><button class="nm" data-a="ed" data-k="act" data-id="${esc(a.id)}"><b><span class="cost">${COST[a.cost] ?? esc(a.cost)}</span> ${esc(a.name || 'Действие')}</b>${a.traits ? `<small>${esc(a.traits)}</small>` : ''}</button>${ck ? `<span class="val${dirOf(ck.adj)}">${sg(ck.total)}<small>${esc(SK[k][1])}</small></span>` : ''}</div>${a.desc ? `<p class="actd">${fmtDesc(c, a.desc)}</p>` : ''}${un}${imm}</div>`;
+  }).join('');
+  return `<section class="card"><h2>Действия<span class="sp"></span><button class="btn sm" data-a="new" data-k="act">+ Действие</button></h2>${rows || '<p class="hint">Особые действия персонажа: описание, бонус проверки, иммунитеты целей.</p>'}</section>`;
+}
+function modTxt(m) { const v = num(m.v); return m.t === 'dexcap' ? 'потолок Dex ' + v : `${sg(v)}${m.t === 'speed' ? ' фт' : ''} ${TGN[m.t] || m.t}`; }
+function skRow(key, name, sub, x, rank, path) {
+  if (S.edit && path) return `<div class="row ed"><span class="nm"><b>${esc(name)}</b><small>${esc(sub)}</small></span>${frank(path, rank)}<span class="val${dirOf(x.adj)}">${sg(x.total)}</span></div>`;
+  return `<button class="row" data-a="why" data-k="${esc(key)}"><span class="badge r${rank}" title="${RN[rank]}">${RK[rank]}</span><span class="nm"><b>${esc(name)}</b><small>${esc(sub)}</small></span><span class="val${dirOf(x.adj)}">${sg(x.total)}${x.adj ? `<i>${x.adj > 0 ? '▴' : '▾'}</i>` : ''}</span></button>`;
+}
+function vSkills(c) {
+  const attrs = `<section class="card"><h2>Характеристики</h2><div class="attrs">${Object.entries(ATTR).map(([k, n]) => `<div class="attr"><span class="lbl mute">${n}</span>${S.edit ? fnum('attrs.' + k, c.attrs[k], n) : `<b>${sg(at(c, k))}</b>`}</div>`).join('')}</div>${S.edit ? '<p class="hint">Модификаторы, как в ремастере: +4, а не 18.</p>' : ''}</section>`;
+  const sk = SKILLS.map(([k, n, a]) => skRow('s:' + k, n, ATTR[a], SKv(c, k), num(c.skills[k]), 'skills.' + k)).join('');
+  const lo = c.lores.map(l => (S.edit ? `<div class="row ed">${ftxt('lores#' + l.id + '.name', l.name, 'Название Lore')}${frank('lores#' + l.id + '.rank', l.rank)}<button class="btn sm" data-a="del" data-k="lore" data-id="${esc(l.id)}" aria-label="Удалить Lore">✕</button></div>` : skRow('lore:' + l.id, l.name || 'Lore', 'Int', LOv(c, l), num(l.rank)))).join('');
+  const sl = `<section class="card"><h2>Чувства и языки</h2>${S.edit ? fld('Чувства', ftxt('senses', c.senses, 'Чувства')) + fld('Языки', ftxt('languages', c.languages, 'Языки')) : `<dl class="dl"><dt>Чувства</dt><dd>${esc(c.senses || '—')}</dd><dt>Языки</dt><dd>${esc(c.languages || '—')}</dd></dl>`}</section>`;
+  return `<div class="cards">${attrs}<section class="card"><h2>Навыки</h2><div class="rows">${sk}</div><h3 class="sub">Lore<span class="sp"></span>${S.edit ? '<button class="btn sm" data-a="new" data-k="lore">+ Lore</button>' : ''}</h3><div class="rows">${lo || '<p class="hint">Нет.</p>'}</div><p class="hint">${S.edit ? 'Н — не тренирован, Т — тренирован, Э — эксперт, М — мастер, Л — легенда.' : 'Тап по навыку — из чего сложено число. Ранги меняются в режиме правки ✎.'}</p></section>${sl}</div>`;
+}
+function vRes(c) {
+  const cnt = c.counters.map(k => { const mx = evalF(c, k.max); return `<div class="crow"><button class="nm" data-a="ed" data-k="counter" data-id="${esc(k.id)}"><b>${esc(k.name || 'Счётчик')}</b><small>${k.reset === 'day' ? 'восстанавливается утром' : 'вручную'}${k.note ? ' · ' + esc(k.note) : ''}</small></button><span class="step"><button data-a="cnt" data-id="${esc(k.id)}" data-v="-1" aria-label="${esc(k.name)}: потратить">−</button><b>${num(k.cur)}<i>/${mx}</i></b><button data-a="cnt" data-id="${esc(k.id)}" data-v="1" aria-label="${esc(k.name)}: добавить">+</button></span></div>`; }).join('');
+  const cap = String(c.prepCap || '').trim() ? evalF(c, c.prepCap) : 0, made = c.prep.reduce((a, p) => a + num(p.max), 0), left = c.prep.reduce((a, p) => a + num(p.cur), 0);
+  const prep = c.prep.map(p => { const n = pName(c, p), r = ruOf(n); return `<div class="crow${num(p.cur) ? '' : ' spent'}"><button class="nm" data-a="ed" data-k="prep" data-id="${esc(p.id)}"><b>${esc(n)}</b>${r ? `<small>${esc(r.s)}</small>` : ''}</button><span class="step"><button data-a="pcur" data-id="${esc(p.id)}" data-v="-1" aria-label="${esc(n)}: использовать">−</button><b>${num(p.cur)}<i>/${num(p.max)}</i></b><button data-a="pcur" data-id="${esc(p.id)}" data-v="1" aria-label="${esc(n)}: вернуть">+</button></span></div>`; }).join('');
+  const q = S.fq.trim().toLowerCase();
+  const fl = c.formulas.filter(f => !q || String(f.name).toLowerCase().includes(q)).sort((a, b) => fVers(a)[0].l - fVers(b)[0].l || String(a.name).localeCompare(String(b.name)));
+  const fr = fl.map(f => {
+    const x = fCur(c, f), r = ruOf(x.name), sub = [x.v.t ? x.v.t + (x.pinned ? ' (закреплена)' : '') : '', r ? r.s : KIND[f.kind], x.locked ? `доступна с ${x.v.l} ур.` : '', x.next ? `${x.next.t || 'следующая'} с ${x.next.l} ур.` : '', f.note].filter(Boolean).join(' · ');
+    return `<div class="crow"><button class="nm" data-a="ed" data-k="formula" data-id="${esc(f.id)}"><b><span class="lv">${x.v.l}</span>${esc(baseName(f.name) || 'Формула')}</b><small>${esc(sub)}</small></button><button class="btn sm" data-a="toprep" data-id="${esc(f.id)}" aria-label="${esc(x.name)}: в утреннюю подготовку"${x.locked ? ' disabled' : ''}>+ утро</button></div>`;
+  }).join('');
+  return `<div class="cards"><section class="card"><h2>Ресурсы на день<span class="sp"></span><button class="btn teal" data-a="dayopen">Новый день</button></h2>${cnt || '<p class="hint">Флаконы, очки фокуса, ячейки, «раз в день» — заведи счётчик.</p>'}<button class="add" data-a="new" data-k="counter">+ Счётчик</button></section>
+<section class="card"><h2>Утренняя подготовка<span class="sp"></span>${cap ? `<span class="tag ${made > cap ? 'r' : 't'}">${made} из ${cap}</span>` : ''}</h2><p class="hint">${cap ? `Лимит в день — ${cap}${made > cap ? ', набор больше лимита' : ''}. Осталось ${left}.` : 'Что готовишь утром. Лимит задаётся в режиме правки ✎.'}</p>${prep}<button class="add" data-a="new" data-k="prep">+ Предмет</button>${S.edit ? fld('Лимит: число или формула (4+int)', ftxt('prepCap', c.prepCap, 'Лимит подготовки', '4+int')) : ''}</section>
+<section class="card"><h2>Книга формул<span class="sp"></span><span class="tag">${c.formulas.length}</span></h2>${c.formulas.length > 6 ? `<input class="in" id="fq" type="search" placeholder="Найти формулу" value="${esc(S.fq)}" aria-label="Поиск формулы">` : ''}${fr || `<p class="hint">${q ? 'Ничего не нашлось.' : 'Пусто.'}</p>`}<button class="add" data-a="new" data-k="formula">+ Формула</button></section></div>`;
+}
+function fmtB(t) { const b = Math.floor(t / 10), l = t % 10; return l ? (b ? `${b} · ${l}L` : `${l}L`) : String(b); }
+function iBulk(i) { const t = tenths(i.bulk), b = t === 0 ? '—' : t === 1 ? 'L' : String(t / 10).replace('.', ','); return t && num(i.per, 1) > 1 ? `${b}/${num(i.per, 1)}` : b; }
+function iRow(i) {
+  const q = num(i.qty, 1);
+  return `<div class="irow"><button class="nm" data-a="ed" data-k="item" data-id="${esc(i.id)}"><b>${esc(i.name || 'Предмет')}${q !== 1 ? ` <span class="q">×${q}</span>` : ''}</b><small>${[i.inv ? 'вложен' : '', i.bag ? BAGN[i.bag] : '', i.note || ''].filter(Boolean).map(esc).join(' · ')}</small></button><span class="bk">${esc(iBulk(i))}</span>${i.use ? `<button class="btn sm" data-a="use" data-id="${esc(i.id)}"${q > 0 ? '' : ' disabled'} aria-label="${esc(i.name)}: использовать один">−1</button>` : ''}</div>`;
+}
+function vGear(c) {
+  const k = BUL(c), m10 = Math.max(1, k.max) * 10, over = k.b > k.max, enc = k.b > k.enc, room = (k.enc + 1) * 10 - k.t;
+  const roomTxt = room >= 10 ? `${Math.floor(room / 10)} Bulk${room % 10 ? ' и ' + (room % 10) + 'L' : ''}` : `${room} предм. L`;
+  const msg = over ? 'Больше максимума — столько не унести.' : enc ? 'Перегруз: Clumsy 1 и −10 фт ко всем скоростям.' : `До перегруза — ещё ${roomTxt}.`;
+  const items = c.items, by = Object.fromEntries(items.map(i => [i.id, i])), isIn = i => i.cont && i.cont !== i.id && by[i.cont] && by[i.cont].bag;
+  const invested = items.filter(i => i.inv).length, co = c.coins, gp = num(co.pp) * 10 + num(co.gp) + num(co.sp) / 10 + num(co.cp) / 100;
+  const a = c.armor, s = c.shield;
+  const catN = (ARM.find(x => x[0] === a.cat) || ARM[1])[1];
+  const capT = String(a.dexCap ?? '').trim() !== '' ? ` · потолок Dex ${sg(num(a.dexCap))}` : '';
+  const chkT = num(a.check) ? (acp(c, 'dex') ? ` · штраф проверок ${sg(-Math.abs(num(a.check)))}` : ' · штраф проверок не действует: Str хватает') : '';
+  const armorT = `${catN} · AC ${sg(num(a.ac))}${num(a.potency) ? ` · руна +${num(a.potency)}` : ''}${capT}${chkT}${num(a.speedPen) ? ` · скорость ${sg(-Math.abs(num(a.speedPen)))} фт` : ''}${num(a.resilient) ? ` · resilient +${num(a.resilient)}` : ''}`;
+  const bags = items.filter(i => i.bag).map(b => { const inn = items.filter(i => i.cont === b.id && isIn(i)), w = k.inside[b.id] || 0, f = k.free[b.id] || 0; return `<h3 class="sub">Внутри: ${esc(b.name || 'контейнер')}<span class="sp"></span><span class="mute">${fmtB(w)}${f ? ', не считается ' + fmtB(f) : ''}</span></h3>${inn.map(iRow).join('') || '<p class="hint">Пусто.</p>'}`; }).join('');
+  return `<div class="cards"><section class="card"><h2>Bulk<span class="sp"></span><span class="bigb${enc ? ' down' : ''}">${fmtB(k.t)}</span></h2><div class="meter${enc ? ' over' : ''}" role="img" aria-label="Bulk ${fmtB(k.t)} из ${k.max}"><i style="width:${Math.min(100, k.t / m10 * 100).toFixed(1)}%"></i><span class="mk" style="left:${Math.min(100, k.enc * 10 / m10 * 100).toFixed(1)}%"></span></div><div class="scale"><span>0</span><span>перегруз после ${k.enc}</span><span>максимум ${k.max}</span></div><p class="hint">${msg} 10 предметов L = 1 Bulk, остаток не считается.</p></section>
+<section class="card"><h2>Деньги<span class="sp"></span><span class="tag">≈ ${gp.toLocaleString('ru-RU', { maximumFractionDigits: 2 })} gp</span></h2><div class="coins">${['pp', 'gp', 'sp', 'cp'].map(x => `<label class="coin"><span>${x}</span>${fnum('coins.' + x, co[x], x, 'min="0"')}</label>`).join('')}</div></section>
+<section class="card"><h2>Доспех и щит</h2><button class="row" data-a="ed" data-k="armor"><span class="nm"><b>${a.on ? esc(a.name || 'Доспех') : 'Без доспеха'}</b><small>${a.on ? esc(armorT) : 'Тап — надеть'}</small></span><span class="bk">${a.on ? esc(iBulk(a)) : ''}</span></button><button class="row" data-a="ed" data-k="shield"><span class="nm"><b>${s.on ? esc(s.name || 'Щит') : 'Без щита'}</b><small>${s.on ? `${sg(num(s.ac))} AC, когда поднят · твёрдость ${num(s.hard)} · ${num(s.hp)}/${num(s.hpMax)} HP · BT ${num(s.bt)}` : 'Тап — взять'}</small></span><span class="bk">${s.on ? esc(iBulk(s)) : ''}</span></button></section>
+<section class="card"><h2>Снаряжение<span class="sp"></span><span class="tag${invested > 10 ? ' r' : ''}">вложено ${invested} из 10</span></h2>${items.filter(i => !isIn(i)).map(iRow).join('') || '<p class="hint">Пусто.</p>'}${bags}<button class="add" data-a="new" data-k="item">+ Предмет</button></section></div>`;
+}
+function vFeats(c) {
+  const g = {};
+  for (const f of c.feats) { const l = Math.max(0, num(f.lvl)); (g[l] = g[l] || []).push(f); }
+  const ks = Object.keys(g).map(Number).sort((a, b) => (a === 0) - (b === 0) || a - b);
+  const fr = f => `<button class="row" data-a="ed" data-k="feat" data-id="${esc(f.id)}"><span class="nm"><small class="ty">${esc(FT[f.type] || 'Фит')}</small><b class="${f.name ? '' : 'empty'}">${esc(f.name || 'не выбран')}</b>${f.note ? `<small>${esc(f.note)}</small>` : ''}</span></button>`;
+  const feats = ks.map(l => `<h3 class="sub">${l ? l + ' уровень' : 'Особое'}</h3>${g[l].map(fr).join('')}`).join('');
+  const feat2 = c.features.map(f => `<button class="row" data-a="ed" data-k="feature" data-id="${esc(f.id)}"><span class="nm"><b>${esc(f.name || 'Особенность')}</b>${f.note ? `<small>${esc(f.note)}</small>` : ''}</span></button>`).join('');
+  return `<div class="cards"><section class="card"><h2>Фиты<span class="sp"></span><button class="btn sm" data-a="new" data-k="feat">+ Фит</button></h2>${feats || '<p class="hint">Пусто.</p>'}</section><section class="card"><h2>Особенности класса и происхождения<span class="sp"></span><button class="btn sm" data-a="new" data-k="feature" aria-label="Добавить особенность">+</button></h2>${feat2 || '<p class="hint">Пусто.</p>'}</section></div>`;
+}
+const condsOf = (c, w) => (w === 'fam' ? c.fam.conds : c.conds);
+const isConstruct = f => f.abilities.some(a => /construct|конструкт/i.test(a.name || ''));
+const famImm = c => (isConstruct(c.fam) ? ['drained', 'fatigued', 'paralyzed', 'sickened', 'unconscious'] : []);
+function famStats(c) {
+  const f = c.fam, L = lvl(c), ak = ATTR[f.attr] ? f.attr : 'cha', am = Math.max(3, at(c, ak)), fc = f.conds || {};
+  const noSC = x => x.base.reduce((a, p) => a + p.v, 0) + x.mods.filter(m => m.type !== 'status' && m.type !== 'circumstance').reduce((a, m) => a + m.v, 0);
+  const mk = (base, tags) => { const st = stack(condMods(c, tags, fc, false)); return { total: base.reduce((a, p) => a + p.v, 0) + st.sum, base, mods: st.parts, dropped: st.dropped, adj: st.sum }; };
+  const lv = { src: 'Уровень хозяина', v: L }, av = { src: ATTR[ak] + ' хозяина' + (at(c, ak) < 3 ? ' (не меньше 3)' : ''), v: am };
+  const sv = k => mk([{ src: SV[k][1] + ' хозяина без статусов и обстоятельств', v: noSC(SVv(c, k)) }], ['check', 'save', k, atag(SV[k][0])]);
+  return {
+    ac: mk([{ src: 'AC хозяина без статусов и обстоятельств', v: noSC(ACv(c)) }], ['check', 'ac', 'dex']),
+    fort: sv('fort'), ref: sv('ref'), will: sv('will'),
+    per: mk([lv, av], ['check', 'perception', 'mental']),
+    acro: mk([lv, av], ['check', 'skill', 'dex']),
+    stealth: mk([lv, av], ['check', 'skill', 'dex']),
+    other: mk([lv], ['check', 'skill']),
+    atk: mk([lv], ['check', 'attack']),
+    max: Math.max(1, num(f.hpPer, 5) * L)
+  };
+}
+function vFam(c) {
+  const f = c.fam, s = famStats(c), hp = Math.max(0, Math.min(num(f.hp), s.max)), con = isConstruct(f), imm = famImm(c);
+  const shield = '<svg class="shd" viewBox="0 0 60 68" aria-hidden="true"><path d="M30 3 55 12v21c0 16-11 26-25 32C16 59 5 49 5 33V12z"/></svg>';
+  const hpCard = `<section class="card"><h2>${esc(f.name || 'Фамильяр')}<span class="sp"></span>${hp ? '' : '<span class="tag r">0 хитов</span>'}</h2><p class="hint" style="margin:-6px 0 4px">${esc([f.kind, 'миньон', 'крошечный'].filter(Boolean).join(' · '))}</p>
+<div class="hpbig"><b>${hp}</b><span>/ ${s.max}</span></div>
+<div class="vial" role="img" aria-label="${hp} из ${s.max} хитов"><i class="liq" style="width:${(hp / s.max * 100).toFixed(1)}%"></i></div>
+<div class="hpctl"><input id="fam-amt" class="in n" type="number" inputmode="numeric" min="0" placeholder="0" aria-label="Сколько хитов"${dis()}><button class="btn red" data-a="famdmg">Урон</button><button class="btn" data-a="famheal">${con ? '+ хиты' : 'Лечение'}</button></div>
+${con ? '<p class="hint">Construct: иммунитет к лечению. Как он возвращает хиты — решает мастер, обычно ремонтом.</p>' : ''}
+${S.edit ? `<div class="edit">${fld('Имя', ftxt('fam.name', f.name, 'Имя фамильяра'))}${fld('Откуда', ftxt('fam.kind', f.kind, 'Откуда фамильяр', 'Alchemical Familiar'))}<div class="grid2">${fld('Perception, Acrobatics, Stealth от', fsel('fam.attr', f.attr, Object.entries(ATTR), 'Характеристика'))}${fld('Хиты за уровень (Tough: 7)', fnum('fam.hpPer', f.hpPer, 'Хиты за уровень'))}${fld('Скорость, фт', fnum('fam.speed', f.speed, 'Скорость'))}${fld('Способностей в день', fnum('fam.daily', f.daily, 'Способностей в день', 'min="0"'))}</div>${fld('Другие скорости', ftxt('fam.moves', f.moves, 'Другие скорости', 'полёт 25 фт'))}${fld('Чувства', ftxt('fam.senses', f.senses, 'Чувства'))}${fld('Текущие хиты', fnum('fam.hp', f.hp, 'Текущие хиты'))}</div>` : ''}</section>`;
+  const stats = `<section class="card"><h2>Статы</h2><div class="stats">${tile('fam:ac', 'AC', s.ac, null, shield)}${tile('fam:fort', 'Fort', s.fort, null)}${tile('fam:ref', 'Reflex', s.ref, null)}${tile('fam:will', 'Will', s.will, null)}${tile('fam:per', 'Perception', s.per, null)}${tile('fam:acro', 'Acrobatics', s.acro, null)}${tile('fam:stealth', 'Stealth', s.stealth, null)}<div class="tile"><span class="lbl">Скорость</span><span class="v">${num(f.speed, 25)}<small>фт</small></span><span class="r"></span></div></div><p class="line">Остальные навыки <b>${sg(s.other.total)}</b> · атака <b>${sg(s.atk.total)}</b></p><p class="hint">AC и спасброски — как у тебя, но без статусов и обстоятельств. Бонусов от предметов не получает. Command (1 действие) — 2 действия фамильяра.</p></section>`;
+  const perm = f.abilities.filter(a => a.perm), daily = f.abilities.filter(a => !a.perm);
+  const ar = a => `<button class="row" data-a="ed" data-k="fab" data-id="${esc(a.id)}"><span class="nm"><small class="ty">${a.perm ? 'постоянная' : 'на сегодня'}</small><b class="${a.name ? '' : 'empty'}">${esc(a.name || 'без названия')}</b>${a.note ? `<small>${esc(a.note)}</small>` : ''}</span></button>`;
+  const abil = `<section class="card"><h2>Способности<span class="sp"></span><span class="tag${daily.length > num(f.daily, 2) ? ' r' : ''}">${daily.length} из ${num(f.daily, 2)} на день</span></h2>${[...perm, ...daily].map(ar).join('') || '<p class="hint">Пока нет.</p>'}<button class="add" data-a="new" data-k="fab">+ Способность</button><p class="hint">Ежедневные способности меняются при утренней подготовке.</p></section>`;
+  const fc = f.conds, act = CONDS.filter(x => num(fc[x[0]]) > 0);
+  const conds = `<section class="card"><h2>Состояния<span class="sp"></span><button class="btn sm" data-a="cadd" data-w="fam">+ Добавить</button></h2>${act.length ? `<div class="chips">${act.map(x => `<button class="chip" data-a="cond" data-w="fam" data-k="${x[0]}">${x[1]}${x[2] ? ` <b>${num(fc[x[0]])}</b>` : ''}</button>`).join('')}</div><ul class="clist">${act.map(x => `<li><b>${x[1]}${x[2] ? ' ' + num(fc[x[0]]) : ''}:</b> ${esc(cdesc(x[0], num(fc[x[0]])))}</li>`).join('')}</ul>` : '<p class="hint">Активных нет.</p>'}</section>`;
+  const info = `<section class="card"><h2>Чувства и прочее</h2><dl class="dl"><dt>Чувства</dt><dd>${esc(f.senses || '—')}</dd>${f.moves ? `<dt>Скорости</dt><dd>${esc(f.moves)}</dd>` : ''}${con ? '<dt>Иммунитеты</dt><dd>эффекты смерти, болезни, doomed, drained, fatigued, лечение, несмертельные атаки, paralyzed, яды, sickened, spirit, unconscious, vitality, void</dd>' : ''}</dl><h3 class="sub">Заметки</h3>${farea('fam.note', f.note, 'Заметки о фамильяре', 4)}</section>`;
+  return `<div class="cards">${hpCard}${stats}${abil}${conds}${info}</div>`;
+}
+function vNotes(c) {
+  const about = S.edit ? `${fld('Имя', ftxt('name', c.name, 'Имя'))}<div class="grid2">${fld('Происхождение', ftxt('ancestry', c.ancestry, 'Происхождение'))}${fld('Наследие', ftxt('heritage', c.heritage, 'Наследие'))}${fld('Предыстория', ftxt('background', c.background, 'Предыстория'))}${fld('Уровень', fnum('level', c.level, 'Уровень', 'min="1" max="20"'))}${fld('Класс', ftxt('cls', c.cls, 'Класс'))}${fld('Подкласс', ftxt('sub', c.sub, 'Подкласс'))}</div>${fld('Архетипы', ftxt('arch', c.arch, 'Архетипы'))}`
+    : `<dl class="dl">${[['Происхождение', [c.ancestry, c.heritage].filter(Boolean).join(', ')], ['Предыстория', c.background], ['Класс', [c.cls, c.sub].filter(Boolean).join(', ')], ['Архетипы', c.arch], ['Уровень', lvl(c)]].map(([k, v]) => `<dt>${k}</dt><dd>${esc(v || '—')}</dd>`).join('')}</dl>`;
+  const notes = c.notes.map(n => `<section class="card"><h2>${S.edit ? ftxt('notes#' + n.id + '.title', n.title, 'Заголовок заметки') + `<button class="btn sm" data-a="del" data-k="note" data-id="${esc(n.id)}" aria-label="Удалить заметку">✕</button>` : esc(n.title || 'Заметка')}</h2>${farea('notes#' + n.id + '.text', n.text, n.title || 'Заметка', 7)}</section>`).join('');
+  return `<div class="cards"><section class="card"><h2>О персонаже</h2>${about}</section>${notes}<section class="card"><button class="add" data-a="new" data-k="note" style="margin:0">+ Заметка</button></section></div>`;
+}
+
+/* ---------- sheets ---------- */
+function openSheet(title, fn) { S.sheetT = title; S.sheetFn = fn; refreshSheet(true); }
+function closeSheet() { S.sheetFn = null; refreshSheet(); }
+function refreshSheet(first) {
+  const el = $('#sheet');
+  if (!S.sheetFn) { el.hidden = true; el.innerHTML = ''; return; }
+  const a = document.activeElement, fid = a && a.id && el.contains(a) ? a.id : null, sc = el.querySelector('.panel') ? el.querySelector('.panel').scrollTop : 0;
+  let body = null;
+  try { body = S.sheetFn(); } catch (e) { body = null; }
+  if (body == null) { closeSheet(); return; }
+  const t = typeof S.sheetT === 'function' ? S.sheetT() : S.sheetT;
+  el.innerHTML = `<div class="scrim" data-a="close"></div><div class="panel" role="dialog" aria-modal="true" aria-label="${esc(t)}"><div class="ph"><h3>${esc(t)}</h3><button class="x" data-a="close" aria-label="Закрыть">✕</button></div><div class="pb">${body}</div></div>`;
+  el.hidden = false;
+  const p = el.querySelector('.panel');
+  p.scrollTop = first ? 0 : sc;
+  if (fid && document.getElementById(fid)) document.getElementById(fid).focus({ preventScroll: true });
+  else if (first) p.querySelector('.x').focus({ preventScroll: true });
+  fillEn();
+}
+function whyHtml(x, k) {
+  const dc = k === 'ac' || k === 'classdc' || k === 'fam:ac', sp = !!x.unit;
+  const ln = (s, v, cl, raw) => `<div class="bd${cl}"><span>${esc(s)}</span><b>${raw ? v : sg(v)}</b></div>`;
+  return `<div class="bdl">${x.base.map((p, i) => ln(p.src, p.v, '', sp && i === 0)).join('')}${x.mods.map(m => ln(m.src + (m.type && m.type !== 'untyped' ? ' · ' + MT[m.type] : ''), m.v, m.v > 0 ? ' up' : ' down')).join('')}${(x.dropped || []).map(m => ln(m.src + ' · не складывается', m.v, ' off')).join('')}<div class="bd tot"><span>Итого</span><b>${sp ? x.total + ' фт' : dc ? x.total : sg(x.total)}</b></div></div>`;
+}
+function whyOf(c, k) {
+  if (k === 'ac') return ['AC', ACv(c)];
+  if (SV[k]) return [SV[k][1], SVv(c, k)];
+  if (k === 'perception') return ['Perception', PEv(c)];
+  if (k === 'classdc') return ['Class DC', CDv(c)];
+  if (k === 'speed') return ['Скорость', SPv(c)];
+  if (k.startsWith('s:') && SK[k.slice(2)]) return [SK[k.slice(2)][1], SKv(c, k.slice(2))];
+  if (k.startsWith('fam:')) { const s = famStats(c), m = { 'fam:ac': ['AC фамильяра', s.ac], 'fam:fort': ['Fortitude фамильяра', s.fort], 'fam:ref': ['Reflex фамильяра', s.ref], 'fam:will': ['Will фамильяра', s.will], 'fam:per': ['Perception фамильяра', s.per], 'fam:acro': ['Acrobatics фамильяра', s.acro], 'fam:stealth': ['Stealth фамильяра', s.stealth], 'fam:other': ['Другие навыки фамильяра', s.other] }; return m[k] || null; }
+  if (k.startsWith('lore:')) { const l = c.lores.find(x => x.id === k.slice(5)); return l ? [l.name || 'Lore', LOv(c, l)] : null; }
+  return null;
+}
+const COL = { act: 'acts', fab: 'fam.abilities', item: 'items', strike: 'strikes', effect: 'effects', counter: 'counters', prep: 'prep', formula: 'formulas', feat: 'feats', feature: 'features', note: 'notes', lore: 'lores' };
+const TITLE = { act: 'Действие', fab: 'Способность фамильяра', item: 'Предмет', strike: 'Удар', effect: 'Эффект', counter: 'Счётчик', prep: 'Подготовка', formula: 'Формула', feat: 'Фит', feature: 'Особенность', armor: 'Доспех', shield: 'Щит' };
+const NEW = {
+  item: () => ({ name: '', qty: 1, bulk: 'L', cont: '', bag: '', inv: false, use: false, note: '' }),
+  strike: () => ({ name: '', kind: 'melee', attr: 'str', prof: 'simple', item: 0, agile: false, dmg: '', traits: '' }),
+  effect: () => ({ name: 'Новый эффект', on: false, poly: false, tempHp: '', loss: '', note: '', mods: [] }),
+  counter: () => ({ name: 'Счётчик', cur: 1, max: '1', reset: 'day', note: '' }),
+  prep: () => ({ name: '', fid: '', max: 1, cur: 1 }),
+  formula: () => ({ name: '', lvl: 1, kind: 'bomb', ver: 'auto', tiers: '', note: '' }),
+  feat: c => ({ lvl: lvl(c), type: 'cls', name: '', note: '' }),
+  feature: () => ({ name: '', note: '' }),
+  fab: () => ({ name: '', note: '', perm: false }),
+  act: () => ({ name: '', cost: '1', traits: '', chk: '', desc: '', imm: false, unst: false, blocked: false, targets: [] }),
+  note: () => ({ title: 'Заметка', text: '' }),
+  lore: () => ({ name: 'Lore', rank: 1 })
+};
+const arrOf = (c, k) => (k === 'fab' ? c.fam.abilities : c[COL[k]]);
+function findE(kind, id) { const c = cur(); if (!c) return null; if (kind === 'armor' || kind === 'shield') return c[kind]; return (arrOf(c, kind) || []).find(x => x.id === id) || null; }
+const ED = {
+  item(c, i) {
+    const P = `items#${i.id}.`, bags = c.items.filter(b => b.bag && b.id !== i.id);
+    return fld('Название', ftxt(P + 'name', i.name, 'Название')) + `<div class="grid3">${fld('Количество', fnum(P + 'qty', i.qty, 'Количество', 'min="0"'))}${fld('Bulk', ftxt(P + 'bulk', i.bulk, 'Bulk', '1, L или —'))}${fld('Штук на этот Bulk', fnum(P + 'per', i.per || 1, 'Штук на этот Bulk', 'min="1"'))}${fld('Где лежит', fsel(P + 'cont', bags.some(b => b.id === i.cont) ? i.cont : '', [['', 'при себе'], ...bags.map(b => [b.id, b.name || 'контейнер'])], 'Где лежит'))}</div>` + fld('Это контейнер?', fsel(P + 'bag', i.bag || '', [['', 'нет'], ['pack', 'рюкзак: первые 2 Bulk бесплатно'], ['magic', 'магический: содержимое не считается'], ['plain', 'обычный: считается всё']], 'Контейнер')) + `<div class="chks">${fchk(P + 'inv', i.inv, 'Вложен (invested)')}${fchk(P + 'use', i.use, 'Расходник: кнопка −1')}</div>` + fld('Заметка', farea(P + 'note', i.note, 'Заметка', 3)) + delBtn('item', i.id);
+  },
+  strike(c, s) {
+    const P = `strikes#${s.id}.`;
+    return whyHtml(STv(c, s), 'atk') + fld('Название', ftxt(P + 'name', s.name, 'Название')) + `<div class="grid2">${fld('Тип', fsel(P + 'kind', s.kind, [['melee', 'ближний бой'], ['ranged', 'дальний бой'], ['bomb', 'бомба']], 'Тип'))}${fld('Характеристика', fsel(P + 'attr', s.attr, [['str', 'Str'], ['dex', 'Dex'], ['finesse', 'finesse: лучшая из Str и Dex']], 'Характеристика'))}${fld('Мастерство', fsel(P + 'prof', s.prof, WPN, 'Мастерство'))}${fld('Бонус предмета', fnum(P + 'item', s.item, 'Бонус предмета'))}</div>${fchk(P + 'agile', s.agile, 'Agile: повторные атаки −4 и −8')}` + fld('Урон', ftxt(P + 'dmg', s.dmg, 'Урон', '1d6+3 колющий')) + fld('Признаки и дистанция', ftxt(P + 'traits', s.traits, 'Признаки')) + fld('Боеприпасы из снаряжения', fsel(P + 'ammo', c.items.some(i => i.id === s.ammo) ? s.ammo : '', [['', 'нет'], ...c.items.map(i => [i.id, i.name || 'предмет'])], 'Боеприпасы')) + delBtn('strike', s.id);
+  },
+  effect(c, e) {
+    const P = `effects#${e.id}.`;
+    const mods = e.mods.map(m => `<div class="mrow">${fsel(P + `mods#${m.id}.t`, m.t, TG, 'На что')}${fsel(P + `mods#${m.id}.type`, m.type || 'untyped', Object.entries(MT), 'Тип')}${fnum(P + `mods#${m.id}.v`, m.v, 'Значение')}<button class="btn sm" data-a="mdel" data-id="${esc(e.id)}" data-m="${esc(m.id)}" aria-label="Убрать модификатор">✕</button></div>`).join('');
+    return fld('Название', ftxt(P + 'name', e.name, 'Название')) + `<h4>Модификаторы</h4>${mods || '<p class="hint">Нет — эффект просто напоминание.</p>'}<button class="add" data-a="madd" data-id="${esc(e.id)}">+ Модификатор</button><p class="hint">Бонусы одного типа не складываются — берётся больший, из штрафов — худший; «без типа» складываются всегда.</p><h4>При включении</h4><div class="grid2">${fld('Временные хиты', ftxt(P + 'tempHp', e.tempHp, 'Временные хиты', 'int+lvl/2'))}${fld('Потеря хитов', ftxt(P + 'loss', e.loss, 'Потеря хитов', '2*lvl'))}</div><p class="hint">Число или формула: lvl, str, dex, con, int, wis, cha. Сейчас: +${evalF(c, e.tempHp)} временных, −${evalF(c, e.loss)} хитов.</p>${fchk(P + 'poly', e.poly, 'Полиморф: другой такой эффект выключится')}` + fld('Заметка', farea(P + 'note', e.note, 'Заметка', 3)) + delBtn('effect', e.id);
+  },
+  counter(c, k) { const P = `counters#${k.id}.`; return fld('Название', ftxt(P + 'name', k.name, 'Название')) + `<div class="grid3">${fld('Сейчас', fnum(P + 'cur', k.cur, 'Сейчас', 'min="0"'))}${fld('Максимум', ftxt(P + 'max', k.max, 'Максимум', '2+int'))}${fld('Сброс', fsel(P + 'reset', k.reset, [['day', 'утром'], ['none', 'вручную']], 'Сброс'))}</div><p class="hint">Максимум — число или формула: lvl, str, dex, con, int, wis, cha; деление округляется вниз. Сейчас: ${evalF(c, k.max)}.</p>` + fld('Заметка', ftxt(P + 'note', k.note, 'Заметка')) + delBtn('counter', k.id); },
+  prep(c, p) {
+    const P = `prep#${p.id}.`, f = pForm(c, p);
+    const opts = [['', 'не из книги — вписать вручную'], ...[...c.formulas].sort((a, b) => String(a.name).localeCompare(String(b.name))).map(x => [x.id, fCur(c, x).name])];
+    return infoHtml(f ? fCur(c, f).name : p.name) + fld('Из книги формул', fsel(P + 'fid', f ? f.id : '', opts, 'Формула')) + (f ? '<p class="hint">Версия берётся из книги формул и сама меняется с уровнем.</p>' : fld('Что', ftxt(P + 'name', p.name, 'Что'))) + `<div class="grid2">${fld('Сделано утром', fnum(P + 'max', p.max, 'Сделано', 'min="0"'))}${fld('Осталось', fnum(P + 'cur', p.cur, 'Осталось', 'min="0"'))}</div>` + delBtn('prep', p.id);
+  },
+  formula(c, f) {
+    const P = `formulas#${f.id}.`, a = ALCH.get(baseName(f.name).toLowerCase()), vs = fVers(f), L = lvl(c), x = fCur(c, f), auto = fCur(c, { ...f, ver: 'auto' }).v;
+    const ver = vs.length > 1 ? fld('Версия', fsel(P + 'ver', x.pinned ? f.ver : 'auto', [['auto', `авто — сейчас ${auto.t || 'базовая'}`], ...vs.map(v => [v.t, `${v.t || 'базовая'} — ${v.l} ур.${v.l > L ? ', пока недоступна' : ''}`])], 'Версия')) : '';
+    const info = a
+      ? `<p class="hint">${vs.length > 1 ? `Версии по данным PF2e: ${vs.map(v => `${v.t} (${v.l} ур.)`).join(', ')}. Базовой формулы хватает на все.` : `Уровень ${vs[0].l}, одна версия.`}</p>` + fld('Вид', fsel(P + 'kind', f.kind, Object.entries(KIND), 'Вид'))
+      : `<div class="grid2">${fld('Уровень', fnum(P + 'lvl', f.lvl, 'Уровень', 'min="0"'))}${fld('Вид', fsel(P + 'kind', f.kind, Object.entries(KIND), 'Вид'))}</div>` + fld('Версии своего предмета, если есть', ftxt(P + 'tiers', f.tiers, 'Версии', '1 Lesser, 3 Moderate, 11 Greater'));
+    return fld('Название', ftxt(P + 'name', baseName(f.name), 'Название', 'начни вводить — подскажу', 'list="alch-list"')) + (a ? infoHtml(x.name) : '') + info + ver + fld('Заметка', farea(P + 'note', f.note, 'Заметка', 3)) + `<div class="btns"><button class="btn teal wrap" data-a="toprep" data-id="${esc(f.id)}"${x.locked ? ' disabled' : ''}>+ ${esc(x.name || 'формула')} в утро</button></div>` + delBtn('formula', f.id);
+  },
+  feat(c, f) { const P = `feats#${f.id}.`; return `<div class="grid2">${fld('Уровень (0 — особое)', fnum(P + 'lvl', f.lvl, 'Уровень', 'min="0"'))}${fld('Тип', fsel(P + 'type', f.type, Object.entries(FT), 'Тип'))}</div>` + fld('Название', ftxt(P + 'name', f.name, 'Название')) + fld('Заметка', farea(P + 'note', f.note, 'Заметка', 4)) + delBtn('feat', f.id); },
+  act(c, a) {
+    const P = `acts#${a.id}.`;
+    return fld('Название', ftxt(P + 'name', a.name, 'Название')) + `<div class="grid2">${fld('Действий', fsel(P + 'cost', a.cost, [['1', '◆ 1 действие'], ['2', '◆◆ 2 действия'], ['3', '◆◆◆ 3 действия'], ['r', '⟲ реакция'], ['f', '◇ свободное'], ['', 'другое']], 'Действий'))}${fld('Проверка', fsel(P + 'chk', a.chk || '', [['', 'нет'], ...SKILLS.map(s => ['s:' + s[0], s[1]])], 'Проверка'))}</div>` + fld('Признаки', ftxt(P + 'traits', a.traits, 'Признаки')) + fld('Описание', farea(P + 'desc', a.desc, 'Описание', 6)) + '<p class="hint">В фигурных скобках можно считать: {(lvl+1)/2}d10 покажет 2d10 на 4 уровне.</p>' + `<div class="chks">${fchk(P + 'imm', a.imm, 'Иммунитет целей на день')}${fchk(P + 'unst', a.unst, 'Unstable')}</div>` + delBtn('act', a.id);
+  },
+  fab(c, a) { const P = `fam.abilities#${a.id}.`; return fld('Название', ftxt(P + 'name', a.name, 'Название')) + fchk(P + 'perm', a.perm, 'Постоянная: не входит в ежедневный выбор') + fld('Что даёт', farea(P + 'note', a.note, 'Что даёт', 4)) + delBtn('fab', a.id); },
+  feature(c, f) { const P = `features#${f.id}.`; return fld('Название', ftxt(P + 'name', f.name, 'Название')) + fld('Описание', farea(P + 'note', f.note, 'Описание', 5)) + delBtn('feature', f.id); },
+  armor(c, a) { return fchk('armor.on', a.on, 'Надет') + fld('Название', ftxt('armor.name', a.name, 'Название')) + `<div class="grid3">${fld('Категория', fsel('armor.cat', a.cat, ARM.slice(1), 'Категория'))}${fld('Бонус AC', fnum('armor.ac', a.ac, 'Бонус AC'))}${fld('Потолок Dex', ftxt('armor.dexCap', a.dexCap, 'Потолок Dex', 'нет'))}${fld('Штраф проверок', fnum('armor.check', a.check, 'Штраф проверок'))}${fld('Штраф скорости', fnum('armor.speedPen', a.speedPen, 'Штраф скорости'))}${fld('Str (требование)', ftxt('armor.str', a.str, 'Требование Str', 'нет'))}${fld('Руна потенции', fnum('armor.potency', a.potency, 'Руна потенции', 'min="0" max="3"'))}${fld('Resilient', fnum('armor.resilient', a.resilient, 'Resilient', 'min="0" max="3"'))}${fld('Bulk', ftxt('armor.bulk', a.bulk, 'Bulk'))}</div><p class="hint">Штраф проверок не действует, если Str не ниже требования. Мастерство по категориям — в «Бой», режим правки ✎.</p>`; },
+  shield(c, s) { return fchk('shield.on', s.on, 'В руке') + fld('Название', ftxt('shield.name', s.name, 'Название')) + `<div class="grid3">${fld('AC, когда поднят', fnum('shield.ac', s.ac, 'AC щита'))}${fld('Твёрдость', fnum('shield.hard', s.hard, 'Твёрдость'))}${fld('BT', fnum('shield.bt', s.bt, 'BT'))}${fld('HP', fnum('shield.hp', s.hp, 'HP щита', 'min="0"'))}${fld('HP максимум', fnum('shield.hpMax', s.hpMax, 'HP максимум', 'min="0"'))}${fld('Bulk', ftxt('shield.bulk', s.bulk, 'Bulk'))}</div>`; }
+};
+function openEd(kind, id) {
+  openSheet(() => { const e = findE(kind, id); return TITLE[kind] + (e && e.name ? ': ' + e.name : ''); }, () => { const c = cur(), e = findE(kind, id); return e ? ED[kind](c, e) : null; });
+}
+function menuBody() {
+  const c = cur();
+  const list = Object.entries(S.chars).sort((a, b) => String(a[1].name).localeCompare(String(b[1].name))).map(([id, x]) => `<button class="row" data-a="pick" data-id="${esc(id)}"><span class="nm"><b>${esc(x.name || 'Без имени')}</b><small>Ур. ${lvl(x)}${x.cls ? ' · ' + esc(x.cls) : ''}</small></span>${id === S.cur ? '<span class="tag t">открыт</span>' : ''}</button>`).join('');
+  return `<h4 style="margin-top:0">Персонажи</h4><div class="rows">${list || '<p class="hint">Пока пусто.</p>'}</div>${S.ro ? '' : `<div class="btns"><button class="btn" data-a="cnew">+ Новый</button>${c ? '<button class="btn" data-a="cdup">Дублировать</button><button class="btn danger" data-a="cdel">Удалить…</button>' : ''}</div>`}
+${c && !S.ro ? `<h4>Уровень</h4><div class="kv"><span>${esc(c.name)}</span>${step('level', c.level, 1, 20, 'Уровень')}</div><p class="hint">Бонусы мастерства и максимум хитов пересчитаются сами.</p>` : ''}
+${c && !S.ro ? `<h4>Вкладки</h4>${fchk('fam.on', c.fam.on, 'Фамильяр')}` : ''}
+<h4>Резервная копия</h4><div class="btns">${c ? '<button class="btn" data-a="exp">Экспорт JSON</button>' : ''}${S.ro ? '' : '<button class="btn" data-a="imp">Импорт JSON</button>'}</div>
+<p class="hint">${S.mode === 'db' ? 'Лист хранится в самом артефакте: открывается с телефона и с компьютера, а Claude может читать и править его по твоей просьбе.' : (OFFLINE ? 'Данные хранятся только на этом устройстве. Время от времени делай резервную копию: «Экспорт JSON» → «Сохранить файл».' : 'Хранилище недоступно — данные лежат только в этом браузере. Время от времени делай экспорт.')}</p>`;
+}
+
+/* ---------- actions ---------- */
+const SAFE = new Set(['tab', 'why', 'menu', 'close', 'pick', 'exp', 'copy', 'cond', 'ed']);
+const amt = () => Math.max(0, num($('#hp-amt') && $('#hp-amt').value));
+const ACT = {
+  tab(d) { S.tab = d.v; render(); window.scrollTo(0, 0); const t = $('.tab[aria-selected=true]'); if (t) t.scrollIntoView({ block: 'nearest', inline: 'nearest' }); try { if (location.hash !== '#' + d.v) location.hash = d.v; } catch (e) { /* sandbox */ } },
+  edit() { S.edit = !S.edit; render(); toast(S.edit ? 'Правка: ранги, характеристики, хиты, мастерство' : 'Правка выключена'); },
+  undo() {
+    for (let i = S.undo.length - 1; i >= 0; i--) if (S.undo[i].id === S.cur) { const u = S.undo.splice(i, 1)[0]; S.chars[S.cur] = norm(JSON.parse(u.j)); commit(); toast('Отменено'); return; }
+  },
+  menu() { openSheet('Меню', menuBody); },
+  close() { closeSheet(); },
+  why(d) { const w = whyOf(cur(), d.k); if (!w) return; openSheet(w[0], () => { const x = whyOf(cur(), d.k); return x ? whyHtml(x[1], d.k) : null; }); },
+  ed(d) { openEd(d.k, d.id); },
+  set(d) { if (setF(d.f, d.v, 'n')) commit(); },
+  inc(d) { const [o, k] = ref(cur(), d.f); if (!o) return; const v = Math.max(num(d.min), Math.min(num(d.max, 999), num(o[k]) + num(d.v))); if (setF(d.f, v, 'n')) commit(); },
+  dmg() {
+    const c = cur(), n = amt();
+    if (!n) { toast('Сначала введи число'); return; }
+    snap();
+    let t = num(c.hp.temp), h = Math.min(num(c.hp.cur), maxHP(c));
+    const ft = Math.min(t, n); t -= ft; h -= n - ft;
+    const dm = Math.max(1, 4 - num(c.doomed));
+    if (h <= 0) {
+      h = 0;
+      if (num(c.dying)) { c.dying = Math.min(dm, num(c.dying) + 1); toast(c.dying >= dm ? 'Dying достиг предела — персонаж погибает' : `Урон при смерти: Dying ${c.dying}`); }
+      else { c.dying = Math.min(dm, 1 + num(c.wounded)); c.conds.unconscious = 1; toast(`0 хитов: Dying ${c.dying}, без сознания`); }
+    }
+    c.hp.temp = t; c.hp.cur = h; commit();
+  },
+  heal() {
+    const c = cur(), n = amt();
+    if (!n) { toast('Сначала введи число'); return; }
+    snap();
+    c.hp.cur = Math.min(maxHP(c), Math.max(0, num(c.hp.cur)) + n);
+    if (num(c.dying) && c.hp.cur > 0) { c.dying = 0; c.wounded = Math.min(3, num(c.wounded) + 1); delete c.conds.unconscious; toast(`Приходишь в себя: Wounded ${c.wounded}`); }
+    commit();
+  },
+  thp() {
+    const c = cur(), n = amt();
+    if (!n) { toast('Сначала введи число'); return; }
+    if (n <= num(c.hp.temp)) { toast(`Временные хиты не складываются — уже ${num(c.hp.temp)}`); return; }
+    snap(); c.hp.temp = n; commit();
+  },
+  dying(d) { const c = cur(), v = num(d.v); snap(); c.dying = num(c.dying) === v ? v - 1 : v; if (c.dying >= Math.max(1, 4 - num(c.doomed))) toast('Dying достиг предела — персонаж погибает'); commit(); },
+  hero(d) { const c = cur(), v = num(d.v); snap(); c.hero = num(c.hero) === v ? v - 1 : v; commit(); },
+  raise() { const c = cur(); snap(); c.shield.raised = !c.shield.raised; commit(); },
+  cadd(d) {
+    const w = d.w || '';
+    openSheet(w ? 'Состояние фамильяра' : 'Добавить состояние', () => { const c = cur(), cs = condsOf(c, w), imm = w ? famImm(c) : []; return `<div class="rows">${CONDS.filter(x => !imm.includes(x[0])).map(x => `<button class="row" data-a="cpick" data-w="${w}" data-k="${x[0]}"><span class="nm"><b>${x[1]}</b><small>${esc(cdesc(x[0], 0))}</small></span>${num(cs[x[0]]) ? '<span class="tag r">есть</span>' : ''}</button>`).join('')}</div>${imm.length ? '<p class="hint">Иммунные для Construct состояния скрыты.</p>' : ''}`; });
+  },
+  cpick(d) { const w = d.w || '', v = num(condsOf(cur(), w)[d.k]); setCond(d.k, CD[d.k].val ? v + 1 : 1, w); closeSheet(); },
+  cond(d) { const w = d.w || ''; openSheet((w ? 'Фамильяр: ' : '') + CD[d.k].n, () => { const v = num(condsOf(cur(), w)[d.k]); if (!v) return null; return `<p>${esc(cdesc(d.k, v))}</p>${CD[d.k].val ? `<div class="kv"><span>Значение</span><span class="step"><button data-a="cinc" data-w="${w}" data-k="${d.k}" data-v="-1" aria-label="Уменьшить">−</button><b>${v}</b><button data-a="cinc" data-w="${w}" data-k="${d.k}" data-v="1" aria-label="Увеличить">+</button></span></div>` : ''}<div class="btns"><button class="btn red" data-a="coff" data-w="${w}" data-k="${d.k}">Снять</button></div>`; }); },
+  cinc(d) { const w = d.w || ''; setCond(d.k, Math.max(0, num(condsOf(cur(), w)[d.k]) + num(d.v)), w); },
+  coff(d) { setCond(d.k, 0, d.w || ''); closeSheet(); },
+  immadd(d) {
+    const c = cur(), a = c.acts.find(x => x.id === d.id), el = $('#imm-' + d.id), who = el ? el.value.trim() : '';
+    if (!a) return;
+    if (!who) { toast('Впиши, кого лечил'); if (el) el.focus(); return; }
+    if (a.targets.some(t => t.who.toLowerCase() === who.toLowerCase())) { toast(`${who} уже иммунен до нового дня`); return; }
+    snap(); a.targets.push({ id: uid(), who: who.slice(0, 60) }); commit(); toast(`${who}: иммунитет к ${a.name || 'действию'} до нового дня`);
+  },
+  immdel(d) { const a = cur().acts.find(x => x.id === d.id); if (!a) return; snap(); a.targets = a.targets.filter(t => t.id !== d.t); commit(); },
+  ablock(d) { const a = cur().acts.find(x => x.id === d.id); if (!a) return; snap(); a.blocked = !a.blocked; commit(); },
+  famdmg() {
+    const c = cur(), n = Math.max(0, num($('#fam-amt') && $('#fam-amt').value));
+    if (!n) { toast('Сначала введи число'); return; }
+    snap(); const mx = famStats(c).max; c.fam.hp = Math.max(0, Math.min(num(c.fam.hp), mx) - n); commit();
+    if (!c.fam.hp) toast('Фамильяр на 0 хитов');
+  },
+  famheal() {
+    const c = cur(), n = Math.max(0, num($('#fam-amt') && $('#fam-amt').value));
+    if (!n) { toast('Сначала введи число'); return; }
+    snap(); c.fam.hp = Math.min(famStats(c).max, Math.max(0, num(c.fam.hp)) + n); commit();
+  },
+  eadd() { openSheet('Добавить эффект', () => `<div class="rows">${PRESETS.map((p, i) => `<button class="row" data-a="epick" data-v="${i}"><span class="nm"><b>${esc(p.name)}</b><small>${esc(p.mods.map(m => modTxt({ t: m[0], v: m[2] })).join(', ') || p.note)}</small></span></button>`).join('')}<button class="row" data-a="epick" data-v="-1"><span class="nm"><b>Свой эффект</b><small>Пустой — модификаторы задашь сам</small></span></button></div>`); },
+  epick(d) {
+    const c = cur(), p = PRESETS[num(d.v, -1)];
+    snap();
+    const mut = /мутаген|mutagen/i.test(c.sub || '');
+    const e = p ? { id: uid(), name: p.name, on: false, poly: !!p.poly, tempHp: p.poly && mut ? 'int+lvl/2' : '', loss: p.loss || '', note: p.note || '', mods: p.mods.map(m => ({ id: uid(), t: m[0], type: m[1], v: m[2] })) } : { id: uid(), ...NEW.effect() };
+    c.effects.push(e); commit();
+    if (p) { closeSheet(); toast('Добавлено: ' + p.name); } else openEd('effect', e.id);
+  },
+  eon(d) {
+    const c = cur(), e = c.effects.find(x => x.id === d.id);
+    if (!e) return;
+    snap(); e.on = !e.on;
+    const msg = [];
+    if (e.on) {
+      if (e.poly) for (const o of c.effects) if (o !== e && o.on && o.poly) { o.on = false; msg.push(`${o.name} выключен`); }
+      const loss = evalF(c, e.loss), th = evalF(c, e.tempHp);
+      if (loss > 0) { c.hp.cur = Math.max(0, Math.min(num(c.hp.cur), maxHP(c)) - loss); msg.push(`−${loss} хитов`); }
+      if (th > 0) { if (th > num(c.hp.temp)) { c.hp.temp = th; msg.push(`+${th} временных`); } else msg.push(`временных уже ${num(c.hp.temp)}`); }
+    }
+    commit();
+    if (msg.length) toast(e.name + ': ' + msg.join(', '));
+  },
+  madd(d) { const e = cur().effects.find(x => x.id === d.id); if (!e) return; snap(); e.mods.push({ id: uid(), t: 'attack', type: 'status', v: 1 }); commit(); },
+  mdel(d) { const e = cur().effects.find(x => x.id === d.id); if (!e) return; snap(); e.mods = e.mods.filter(m => m.id !== d.m); commit(); },
+  new(d) { const c = cur(), k = d.k; snap(); const e = { id: uid(), ...NEW[k](c) }; arrOf(c, k).push(e); commit(); if (k !== 'note' && k !== 'lore') openEd(k, e.id); },
+  del(d) {
+    const c = cur(), col = COL[d.k];
+    if (!col) return;
+    snap();
+    if (d.k === 'fab') c.fam.abilities = c.fam.abilities.filter(x => x.id !== d.id); else c[col] = c[col].filter(x => x.id !== d.id);
+    if (d.k === 'item') for (const i of c.items) if (i.cont === d.id) i.cont = '';
+    closeSheet(); commit(); toast('Удалено. ↶ — вернуть');
+  },
+  use(d) { const c = cur(), i = c.items.find(x => x.id === d.id); if (!i) return; snap(); i.qty = Math.max(0, num(i.qty, 1) - 1); commit(); toast(`${i.name}: осталось ${i.qty}`); },
+  cnt(d) { const c = cur(), k = c.counters.find(x => x.id === d.id); if (!k) return; const mx = evalF(c, k.max); snap(); k.cur = Math.max(0, num(k.cur) + num(d.v)); if (mx > 0) k.cur = Math.min(mx, k.cur); commit(); },
+  pcur(d) { const c = cur(), p = c.prep.find(x => x.id === d.id); if (!p) return; snap(); p.cur = Math.max(0, Math.min(Math.max(num(p.max), 0), num(p.cur) + num(d.v))); commit(); },
+  toprep(d) {
+    const c = cur(), f = c.formulas.find(x => x.id === d.id);
+    if (!f) return;
+    const x = fCur(c, f);
+    if (x.locked) { toast(`${x.name} доступна с ${x.v.l} уровня`); return; }
+    snap();
+    const ex = c.prep.find(p => pForm(c, p) === f);
+    if (ex) { ex.fid = f.id; ex.name = x.name; ex.max = num(ex.max) + 1; ex.cur = num(ex.cur) + 1; }
+    else c.prep.push({ id: uid(), fid: f.id, name: x.name, max: 1, cur: 1 });
+    commit(); toast('В утренней подготовке: ' + x.name);
+  },
+  dayopen() { openSheet('Новый день', () => `<p class="hint" style="margin-top:0">Что произошло за ночь:</p><label class="chk"><input type="checkbox" id="d-res" checked> Флаконы, счётчики, подготовка и иммунитеты к действиям — заново; эффекты выключены</label><label class="chk"><input type="checkbox" id="d-rest" checked> Отдых 8 часов: +Con × уровень хитов, Fatigued снят, Drained и Doomed −1</label><label class="chk"><input type="checkbox" id="d-full"> Хиты до максимума (лечились перед сном)</label><div class="btns"><button class="btn teal" data-a="day">Начать день</button></div>`); },
+  day() {
+    const c = cur(), g = id => !!($('#' + id) && $('#' + id).checked), msg = [];
+    snap();
+    if (g('d-res')) { for (const k of c.counters) if (k.reset === 'day') k.cur = evalF(c, k.max); for (const p of c.prep) p.cur = num(p.max); for (const e of c.effects) e.on = false; for (const a of c.acts) { a.targets = []; a.blocked = false; } msg.push('ресурсы обновлены'); }
+    if (g('d-rest')) { delete c.conds.fatigued; if (num(c.conds.drained)) { c.conds.drained = num(c.conds.drained) - 1; if (!c.conds.drained) delete c.conds.drained; } if (num(c.doomed)) c.doomed = num(c.doomed) - 1; const h = Math.max(1, at(c, 'con')) * lvl(c); c.hp.cur = Math.min(maxHP(c), num(c.hp.cur) + h); msg.push(`+${h} хитов`); }
+    if (g('d-full')) { c.hp.cur = maxHP(c); c.wounded = 0; msg.push('хиты полные'); }
+    c.hp.temp = 0;
+    closeSheet(); commit(); toast('Новый день: ' + (msg.join(', ') || 'без изменений'));
+  },
+  pick(d) { if (!S.chars[d.id]) return; S.cur = d.id; LS.set('pf2t:cur', d.id); closeSheet(); render(); },
+  cnew() { const id = uid(); S.chars[id] = blank(); S.cur = id; LS.set('pf2t:cur', id); S.edit = true; S.tab = 'notes'; touch(id); closeSheet(); render(); toast('Новый персонаж: заполни поля, правка включена'); },
+  cdup() { const c = cur(); if (!c) return; const id = uid(), x = clone(c); x.name = (x.name || 'Персонаж') + ' (копия)'; S.chars[id] = norm(x); S.cur = id; LS.set('pf2t:cur', id); touch(id); closeSheet(); render(); toast('Копия создана'); },
+  cdel() { openSheet('Удалить персонажа?', () => cur() ? `<p>«${esc(cur().name)}» исчезнет из трекера. Отменить это нельзя — если лист ещё понадобится, сначала сделай экспорт.</p><div class="btns"><button class="btn red" data-a="cdelgo">Удалить</button><button class="btn" data-a="close">Отмена</button></div>` : null); },
+  async cdelgo() {
+    const id = S.cur;
+    if (!id) return;
+    clearTimeout(S.timers[id]); S.dirty.delete(id);
+    delete S.chars[id]; S.undo = S.undo.filter(u => u.id !== id); S.cur = null; pickCur(); closeSheet(); render();
+    if (S.mode === 'db') { try { await S.db.doc('chars/' + id).delete(); } catch (e) { dbErr(e); } } else saveLocal();
+  },
+  exp() { openSheet('Экспорт', () => cur() ? `<p class="hint" style="margin-top:0">Сохрани этот текст где угодно. Вставить обратно — «Импорт JSON» в меню.</p><textarea class="in mono" id="exp-txt" rows="10" readonly>${esc(JSON.stringify(cur(), null, 1))}</textarea><div class="btns"><button class="btn teal" data-a="copy">Скопировать</button>${OFFLINE ? '<button class="btn" data-a="savefile">Сохранить файл</button>' : ''}</div>` : null); },
+  savefile() { const c = cur(); if (!c) return; try { const u = URL.createObjectURL(new Blob([JSON.stringify(c, null, 1)], { type: 'application/json' })), a = document.createElement('a'); a.href = u; a.download = (String(c.name || 'персонаж').replace(/[\\/:*?"<>|]+/g, '_')) + '.json'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); } catch (e) { toast('Не получилось — скопируй текст вручную'); } },
+  copy() { const t = $('#exp-txt'); if (!t) return; const sel = () => { t.focus(); t.select(); toast('Текст выделен — скопируй вручную'); }; try { navigator.clipboard.writeText(t.value).then(() => toast('Скопировано'), sel); } catch (e) { sel(); } },
+  imp() { openSheet('Импорт', () => `<p class="hint" style="margin-top:0">Вставь JSON персонажа — экспорт из этого трекера.</p><label class="fld"><span>Из файла</span><input class="in" type="file" id="imp-file" accept=".json,application/json,text/plain"></label><label class="fld"><span>Или вставь текст</span><textarea class="in mono" id="imp-txt" rows="8"></textarea></label><div class="btns"><button class="btn teal" data-a="impgo">Добавить персонажа</button></div>`); },
+  impgo() {
+    let o;
+    try { o = JSON.parse($('#imp-txt').value); } catch (e) { toast('Это не похоже на JSON'); return; }
+    if (!o || typeof o !== 'object' || Array.isArray(o)) { toast('Нужен объект персонажа'); return; }
+    const id = uid(); S.chars[id] = norm(clone(o)); S.cur = id; LS.set('pf2t:cur', id); touch(id); closeSheet(); render(); toast('Персонаж добавлен');
+  }
+};
+function setCond(k, v, w = '') {
+  const c = cur(), cs = condsOf(c, w), old = num(cs[k]);
+  if (old === v) return;
+  snap();
+  if (v > 0) cs[k] = v; else delete cs[k];
+  if (!w && k === 'drained' && v > old) { const loss = lvl(c) * (v - old); c.hp.cur = Math.max(0, num(c.hp.cur) - loss); toast(`Drained: −${loss} хитов и максимума`); }
+  commit();
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-a]');
+  if (!el || el.disabled) return;
+  const a = el.dataset.a, fn = ACT[a];
+  if (!fn) return;
+  e.preventDefault();
+  if (S.ro && !SAFE.has(a)) { toast('Только просмотр'); return; }
+  if (!cur() && !['menu', 'close', 'cnew', 'imp', 'impgo', 'pick'].includes(a)) return;
+  try { fn(el.dataset, el); } catch (err) { console.error(err); toast('Что-то пошло не так'); }
+});
+document.addEventListener('change', e => {
+  const el = e.target;
+  if (!el.dataset || !el.dataset.f || S.ro) return;
+  if (setF(el.dataset.f, el.type === 'checkbox' ? el.checked : el.value, el.dataset.t)) { touch(); soft(); }
+});
+document.addEventListener('input', e => {
+  const el = e.target;
+  if (el.id === 'fq') { S.fq = el.value; render(); return; }
+  if (el.tagName === 'TEXTAREA' && el.dataset.f && !S.ro && cur()) { const [o, k] = ref(cur(), el.dataset.f); if (o) { o[k] = el.value; touch(); } }
+});
+document.addEventListener('change', e => { const el = e.target; if (el.id !== 'imp-file' || !el.files || !el.files[0]) return; el.files[0].text().then(t => { const ta = $('#imp-txt'); if (ta) ta.value = t; toast('Файл прочитан — жми «Добавить персонажа»'); }, () => toast('Не удалось прочитать файл')); });
+document.addEventListener('focusin', e => { const el = e.target; if (el.tagName === 'TEXTAREA' && el.dataset.f && !S.ro) snap(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && S.sheetFn) closeSheet(); if (e.key === 'Enter' && e.target.id && e.target.id.startsWith('imm-')) { e.preventDefault(); if (!S.ro) ACT.immadd({ id: e.target.id.slice(4) }); } });
+document.addEventListener('toggle', e => { const d = e.target; if (!d.matches || !d.matches('details.en')) return; if (d.open) { S.enOpen.add(d.dataset.en); fillEn(); } else S.enOpen.delete(d.dataset.en); }, true);
+window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (TABS.some(t => t[0] === h) && h !== S.tab) { S.tab = h; render(); } });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') for (const id of [...S.dirty]) flush(id); });
+
+const dl = document.createElement('datalist');
+dl.id = 'alch-list';
+dl.innerHTML = [...ALCH.values()].map(a => `<option value="${esc(a.n)}"></option>`).join('');
+document.body.appendChild(dl);
+boot();
+}
+</script>
+</body>
+</html>

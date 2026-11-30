@@ -1,0 +1,25 @@
+{
+ "name": "Трекер персонажа PF2e",
+ "short_name": "Лист PF2e",
+ "description": "Лист персонажа Pathfinder 2e без бросков кубиков, работает без интернета.",
+ "lang": "ru",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#121011",
+ "theme_color": "#9b141d",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
